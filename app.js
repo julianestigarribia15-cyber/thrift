@@ -22,7 +22,7 @@ const foto = (p, cls = '') => { const u = fotoUrl(p); return u ? `<div class="pi
 const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 2200); };
 const km = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b); const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const titulo = s => (s || '').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
-const nom = s => s || '';
+const nom = s => lang == 'en' ? tradProd(s) : (s || '');
 const sinTilde = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 async function subirFoto(pi, input) {
@@ -104,7 +104,7 @@ const bajarDatos = async base => Promise.all(['meta', 'products', 'cities'].map(
 async function cargar() {
   $('#ofertas').innerHTML = '<div class="skeleton"></div>'.repeat(4);
   try {
-    let r3, base = window.DATA_BASE ? window.DATA_BASE.replace(/\/?$/, '/') + 'data/' : null;
+    let r3, base = window.DATA_BASE && !/^(localhost|127.0.0.1)$/.test(location.hostname) ? window.DATA_BASE.replace(/\/?$/, '/') + 'data/' : null;
     if (base) { try { r3 = await bajarDatos(base); DATA = base; } catch (e) { r3 = null; } }
     if (!r3) { r3 = await bajarDatos('data/'); DATA = 'data/'; }
     const [m, p, c] = r3;
@@ -209,7 +209,7 @@ function buscar() {
   if (q.length < 2) { r.innerHTML = ''; cont.style.display = ''; return; }
   cont.style.display = 'none';
   const ws = q.split(/\s+/);
-  let res = ofertasCache.filter(o => { const d = sinTilde(P[o.pi][1] + ' ' + P[o.pi][2]); return ws.every(w => d.includes(w)); });
+  let res = ofertasCache.filter(o => { const d = sinTilde(P[o.pi][1] + ' ' + P[o.pi][2] + (lang == 'en' ? ' ' + tradProd(P[o.pi][1]) : '')); return ws.every(w => d.includes(w)); });
   res = ordenarRes(res).slice(0, 50);
   r.innerHTML = `<h2>${t('resultados', res.length)}</h2>` + ordenChips() + (res.map(card).join('') || `<p class="muted">${t('nada')}</p>`);
 }

@@ -39,7 +39,7 @@ print('Descargado', round(os.path.getsize(z) / 1e6), 'MB')
 
 out = work + '/out'
 os.makedirs(out, exist_ok=True)
-run([sys.executable, AQUI + '/sepa_etl.py', z, out, '3500', '700'])
+run([sys.executable, AQUI + '/sepa_etl.py', z, out, '7000', '900'])
 os.remove(z)
 os.makedirs(site + '/data', exist_ok=True)
 run([sys.executable, AQUI + '/tiles.py', out, site + '/data'])
@@ -64,6 +64,19 @@ if prev is None and os.path.exists(AQUI + '/history_seed.json'):
 hist = historial.actualizar(prev, historial.precios_del_dia(out), fecha)
 json.dump(hist, open(site + '/data/history.json', 'w'), separators=(',', ':'))
 print('Historial:', len(hist['fechas']), 'días,', len(hist['e']), 'productos')
+
+# frescos (frutas y verduras): SEPA casi no los trae, se completan con el Mercado Central (fuente oficial). Si falla, no frena el resto.
+try:
+    import mercado_central
+    mercado_central.main(site + '/data/frescos.json')
+except BaseException as e:
+    print('Mercado Central no disponible hoy:', e)
+    try:
+        u = base_url.rstrip('/') + '/data/frescos.json'
+        open(site + '/data/frescos.json', 'wb').write(get(u, tries=1).read())
+        print('Uso los frescos de ayer')
+    except BaseException:
+        pass
 
 # Páginas necesita un index (evita 404 en la raíz)
 open(site + '/index.html', 'w').write('Thrift data ' + fecha)
