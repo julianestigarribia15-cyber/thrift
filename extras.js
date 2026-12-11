@@ -158,7 +158,7 @@ async function cargarFirebase() {
     if (u) { try { const r = await fetch('/api/yo', { method: 'POST', headers: await authHeaders() }); if (r.ok) { ROL = (await r.json()).rol; ok = true; } } catch (e) { /* sin internet: se deja como estaba */ } }
     if (ok) { const adm = ROL == 'admin'; if (adm != window.ES_ADMIN) { window.ES_ADMIN = adm; SV('th_admin', adm); aplicarPerfil(); pintarPerfil(); } }
     pintarCuenta();
-  }); if (r.ok) ROL = (await r.json()).rol; } catch (e) { /* */ } } if (u || navigator.onLine) { const adm = ROL == 'admin'; if (adm != window.ES_ADMIN && (u || window.ES_ADMIN)) { if (u || !adm) { window.ES_ADMIN = adm; SV('th_admin', adm); aplicarPerfil(); pintarPerfil(); } } } pintarCuenta(); });
+  });
 }
 async function authHeaders() { const h = { 'content-type': 'application/json' }; try { if (USER) h.authorization = 'Bearer ' + await USER.getIdToken(); } catch (e) { /* */ } return h; }
 function pintarCuenta() {
