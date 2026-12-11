@@ -7,7 +7,7 @@ on:
   workflow_dispatch: {}    # botón "Run workflow" para probar a mano
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,6 +24,13 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Mantener el repositorio activo (GitHub pausa los programados tras 60 días sin actividad)
+        run: |
+          ult=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - ult )) -gt 2592000 ]; then
+            git config user.name "thrift-bot"; git config user.email "thrift-bot@users.noreply.github.com"
+            git commit --allow-empty -m "Actividad automática mensual" && git push
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

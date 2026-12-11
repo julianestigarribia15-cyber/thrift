@@ -1,6 +1,6 @@
 // Service worker de Thrift: la app abre y funciona sin internet con los últimos datos vistos.
-const V = 'thrift-v3';
-const SHELL = ['./', 'index.html', 'app.js', 'extras.js', 'i18n.js', 'firebase-config.js', 'style.css', 'logo.svg', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png',
+const V = 'thrift-v4';
+const SHELL = ['./', 'index.html', 'app.js', 'extras.js', 'recetas.js', 'menu.js', 'privacidad.html', 'terminos.html', 'i18n.js', 'firebase-config.js', 'style.css', 'logo.svg', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const MAX_MAPA = 500;
 

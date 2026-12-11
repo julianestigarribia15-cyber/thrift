@@ -227,3 +227,35 @@ async function eliminarCuenta() {
 }
 function borrarLocal() { if (!confirm(t('delLocalConf'))) return; Object.keys(localStorage).filter(k => k.startsWith('th_')).forEach(k => localStorage.removeItem(k)); location.reload(); }
 function pieLegal() { const el = $('#xLegal'); if (el) el.innerHTML = `<div class="card" style="margin-top:14px">${USER ? `<button class="btn sec" style="margin-bottom:8px" onclick="eliminarCuenta()">${t('delCuenta')}</button>` : ''}<button class="btn sec" onclick="borrarLocal()">${t('delLocal')}</button><p class="muted" style="text-align:center;margin:12px 0 0"><a href="privacidad.html" target="_blank">${t('legal')}</a> · <a href="terminos.html" target="_blank">${t('terminos')}</a></p></div>`; }
+
+// ---------- orden de resultados (precio / por kg-litro / descuento) ----------
+Object.assign(D.es, { ordPrecio: 'Menor precio', ordUnidad: 'Menor precio por kg/l', ordDesc: 'Mayor descuento' });
+Object.assign(D.en, { ordPrecio: 'Lowest price', ordUnidad: 'Lowest price per kg/l', ordDesc: 'Biggest discount' });
+let ORDEN = LS('th_orden', 'precio');
+const precioU = o => { const b = P[o.pi][6]; return b && b[1] && b[0] != 'u' ? o.best.precio / b[1] : Infinity; };
+function ordenarRes(a) {
+  const f = ORDEN == 'unidad' ? (x, y) => precioU(x) - precioU(y) : ORDEN == 'desc' ? (x, y) => y.ahorro - x.ahorro : (x, y) => x.best.precio - y.best.precio;
+  return a.sort(f);
+}
+function ordenChips() { return `<div class="chips scroll" style="margin:6px 0 10px">${[['precio', 'ordPrecio'], ['unidad', 'ordUnidad'], ['desc', 'ordDesc']].map(([k, tx]) => `<button class="chip ${ORDEN == k ? 'on' : ''}" onclick="setOrden('${k}')">${t(tx)}</button>`).join('')}</div>`; }
+function setOrden(k) { ORDEN = k; SV('th_orden', k); buscar(); }
+
+// ---------- compartir mi lista (WhatsApp / cualquier app) y abrir una lista compartida ----------
+Object.assign(D.es, { compLista: '📤 Compartir mi lista', listaTit: 'Mi lista de compras en Thrift', listaImp: n => `Te compartieron una lista con ${n} productos. Ya la cargué en tu lista.`, listaSin: 'Esa lista tiene productos que no están en la base.' });
+Object.assign(D.en, { compLista: '📤 Share my list', listaTit: 'My shopping list on Thrift', listaImp: n => `Someone shared a list with ${n} products. It was added to your list.`, listaSin: 'That list has products that are not in the database.' });
+function urlLista() { return location.origin + '/?lista=' + lista.map(pi => P[pi][0]).join(','); }
+async function compartirLista() {
+  if (!lista.length) return toast(t('listaVacia'));
+  const txt = t('listaTit') + ':\n' + lista.map(pi => '• ' + nom(P[pi][1])).join('\n') + '\n' + urlLista();
+  try { if (navigator.share) { await navigator.share({ title: 'Thrift', text: txt }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(txt); toast(t('compOk')); } catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); }
+}
+{ const _rl = renderAlertas; renderAlertas = function () { _rl(); const el = $('#listaItems'); if (el && lista.length && !$('#xCompLista')) el.insertAdjacentHTML('afterend', `<button id="xCompLista" class="btn sec" style="margin:8px 0" onclick="compartirLista()">${t('compLista')}</button>`); if (!lista.length) { const b = $('#xCompLista'); if (b) b.remove(); } }; }
+function cargarListaCompartida() {
+  const q = new URLSearchParams(location.search).get('lista'); if (!q) return;
+  const eans = q.split(',').filter(e => /^\d{8,14}$/.test(e)).slice(0, 60), idx = eans.map(e => P.findIndex(p => p[0] == e)).filter(i => i >= 0);
+  history.replaceState(null, '', location.pathname);
+  idx.forEach(pi => { if (!lista.includes(pi)) lista.push(pi); }); SV('th_lista', lista);
+  if (idx.length) { toast(t('listaImp', idx.length)); irA('lista'); } else toast(t('listaSin'));
+}
+{ const _od = onDatos; let _l = true; onDatos = function () { _od(); if (_l && P.length) { _l = false; cargarListaCompartida(); } }; }

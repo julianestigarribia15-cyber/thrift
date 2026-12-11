@@ -8,3 +8,7 @@ window.FIREBASE_CONFIG = {
   appId: "1:709387297239:web:a54b512d9fff16917b2b92",
   measurementId: "G-7QZTG22V3R"
 };
+
+// Los precios se actualizan solos cada día desde GitHub Pages (workflow "Actualizar precios SEPA").
+// Si esta fuente no responde, la app usa la copia incluida en el sitio (carpeta data/).
+window.DATA_BASE = "https://julianestigarribia15-cyber.github.io/thrift/";

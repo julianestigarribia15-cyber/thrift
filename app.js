@@ -209,8 +209,9 @@ function buscar() {
   if (q.length < 2) { r.innerHTML = ''; cont.style.display = ''; return; }
   cont.style.display = 'none';
   const ws = q.split(/\s+/);
-  const res = ofertasCache.filter(o => { const d = sinTilde(P[o.pi][1] + ' ' + P[o.pi][2]); return ws.every(w => d.includes(w)); }).sort((a, b) => a.best.precio - b.best.precio).slice(0, 50);
-  r.innerHTML = `<h2>${t('resultados', res.length)}</h2>` + (res.map(card).join('') || `<p class="muted">${t('nada')}</p>`);
+  let res = ofertasCache.filter(o => { const d = sinTilde(P[o.pi][1] + ' ' + P[o.pi][2]); return ws.every(w => d.includes(w)); });
+  res = ordenarRes(res).slice(0, 50);
+  r.innerHTML = `<h2>${t('resultados', res.length)}</h2>` + ordenChips() + (res.map(card).join('') || `<p class="muted">${t('nada')}</p>`);
 }
 
 // ============ DETALLE ============
