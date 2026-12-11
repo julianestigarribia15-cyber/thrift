@@ -5,7 +5,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 const JWKS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
 
 export async function usuario(req) {
-  const pid = process.env.FIREBASE_PROJECT_ID, h = req.headers.get('authorization') || '';
+  const pid = (process.env.FIREBASE_PROJECT_ID || '').trim().replace(/[^a-z0-9-]+$/i, ''), h = req.headers.get('authorization') || '';
   if (!pid || !h.startsWith('Bearer ')) return null;
   try {
     const { payload } = await jwtVerify(h.slice(7), JWKS, { issuer: 'https://securetoken.google.com/' + pid, audience: pid });
