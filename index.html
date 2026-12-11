@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thrift — Ahorrá en tus compras</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thrift">
+<meta name="theme-color" content="#059669">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script>try{var m=JSON.parse(localStorage.getItem('th_modo')||'"auto"');document.documentElement.dataset.modo=m=='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'oscuro':'claro'):m}catch(e){}</script>
+</head>
+<body>
+<div id="splash"><div class="coins"><i style="left:12%;animation-delay:.1s">🪙</i><i style="left:30%;animation-delay:.8s">🏷️</i><i style="left:52%;animation-delay:.4s">🪙</i><i style="left:72%;animation-delay:1.2s">🛒</i><i style="left:88%;animation-delay:.6s">🪙</i></div>
+  <img src="logo.svg" alt=""><b><span style="animation-delay:.5s">t</span><span style="animation-delay:.58s">h</span><span style="animation-delay:.66s">r</span><span style="animation-delay:.74s">i</span><span style="animation-delay:.82s">f</span><span style="animation-delay:.9s">t</span></b><small data-t="splash">Comprá inteligente. Ahorrá de verdad.</small></div>
+<div id="app">
+  <header class="top">
+    <div class="brand"><img src="logo.svg" alt=""><span>thrift</span></div>
+    <div class="topr"><button class="pts" id="ptsTop" onclick="irA('perfil')">⭐ 0</button><button class="loc" onclick="abrirCiudad()">📍 <span id="locTxt">…</span></button></div>
+  </header>
+
+  <main>
+    <section id="v-inicio" class="view on">
+      <div class="hero">
+        <div class="hero-t" data-t="hero"></div>
+        <div class="hero-s" id="heroStat">…</div>
+        <div class="search"><span>🔎</span><input id="q" data-tp="buscar" oninput="buscar()" autocomplete="off"><button class="scanbtn" onclick="escanear()" aria-label="Escáner">📷</button></div>
+      </div>
+      <div class="chips scroll" id="rubros"></div>
+      <div id="resBusqueda"></div>
+      <div id="inicioContenido">
+        <div id="ayudaCard"></div>
+        <h2 data-t="cerca"></h2>
+        <div class="chips" id="radioChips"></div>
+        <div id="tiendasCerca" class="hscroll"></div>
+        <h2 data-t="ofertas"></h2>
+        <div id="ofertas"></div>
+      </div>
+    </section>
+
+    <section id="v-mapa" class="view"><div id="map"></div><div id="mapInfo" class="sheet"></div></section>
+
+    <section id="v-lista" class="view">
+      <h2 data-t="milista"></h2>
+      <div id="listaItems"></div>
+      <div id="listaResultado"></div>
+    </section>
+
+    <section id="v-aprender" class="view">
+      <h2 data-t="finanzas"></h2>
+      <div class="card">
+        <b data-t="plan"></b><p class="muted" data-t="plan2"></p>
+        <input id="ing" type="number" inputmode="numeric" data-tp="ingreso" oninput="regla()">
+        <div id="regla"></div>
+      </div>
+      <div class="card">
+        <b data-t="cuanto"></b><p class="muted" data-t="cuanto2"></p>
+        <input id="gasto" type="number" inputmode="numeric" data-tp="gasto" oninput="simular()">
+        <div id="sim"></div>
+      </div>
+      <h2 data-t="quiz"></h2>
+      <div id="quiz"></div>
+    </section>
+
+    <section id="v-ayudar" class="view"></section>
+    <section id="v-perfil" class="view"></section>
+  </main>
+
+  <div id="detalle" class="modal"></div>
+  <div id="toast"></div>
+
+  <nav>
+    <button class="on" data-v="inicio"><i>🏠</i><span data-t="n_inicio"></span></button>
+    <button data-v="mapa"><i>🗺️</i><span data-t="n_mapa"></span></button>
+    <button data-v="lista"><i>🛒</i><span data-t="n_lista"></span><b id="cnt"></b></button>
+    <button data-v="aprender"><i>🎓</i><span data-t="n_aprender"></span></button>
+    <button data-v="perfil"><i>👤</i><span data-t="n_perfil"></span></button>
+  </nav>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="i18n.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>

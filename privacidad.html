@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidad · Thrift</title><link rel="icon" href="logo.svg"><meta name="theme-color" content="#059669">
+<style>
+:root{color-scheme:light dark;--g:#059669}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;max-width:760px;margin:0 auto;padding:20px 18px 60px;color:#14231d;background:#f4f7f5}
+@media(prefers-color-scheme:dark){body{background:#0e1512;color:#e5efe9}a{color:#34d399}th{background:#1a2520}td,th{border-color:#2a3a33}}
+h1{font-size:28px;margin-bottom:4px}h2{margin-top:30px;font-size:20px;border-bottom:2px solid var(--g);padding-bottom:4px}small,.m{opacity:.75}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}td,th{border:1px solid #cfdad4;padding:8px;text-align:left;vertical-align:top}th{background:#e3ede8}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top img{width:44px}a{color:#047857}
+</style></head><body>
+<div class="top"><img src="logo.svg" alt=""><b style="font-size:22px">thrift</b></div>
+<h1>Política de privacidad</h1>
+<p class="m">Última actualización: 11 de diciembre de 2026 · <a href="terminos.html">Términos y condiciones</a></p>
+
+<p>Thrift es una aplicación gratuita que compara precios reales de supermercados, farmacias y otros comercios de Argentina para ayudarte a ahorrar. Esta política explica qué datos usa la app, para qué, con quién se comparten y cómo podés controlarlos. La escribimos en lenguaje simple y de acuerdo con la Ley 25.326 de Protección de los Datos Personales de la República Argentina.</p>
+
+<h2>1. Resumen</h2>
+<ul>
+<li><b>No vendemos tus datos</b> ni los usamos para publicidad de terceros.</li>
+<li>La app funciona <b>sin crear cuenta</b>. La cuenta es opcional.</li>
+<li>Tu <b>ubicación se procesa en tu dispositivo</b> para calcular qué comercios tenés cerca; no se guarda en nuestros servidores.</li>
+<li>Tus puntos, lista, alertas y ajustes se guardan <b>en tu dispositivo</b>.</li>
+<li>Podés <b>eliminar tu cuenta y tus datos</b> desde la app (Perfil → Eliminar mi cuenta) o pidiéndolo por los medios de contacto de esta página.</li>
+</ul>
+
+<h2>2. Qué datos usamos</h2>
+<table>
+<tr><th>Dato</th><th>Para qué</th><th>Dónde se guarda</th></tr>
+<tr><td><b>Ubicación</b> (si das permiso) o la ciudad que elegís</td><td>Mostrar comercios y ofertas cercanos, calcular distancias y armar tu recorrido.</td><td>Solo en tu dispositivo. Para descargar los precios de tu zona, la app pide archivos por zona geográfica (celdas de unos 4 km), por lo que el servidor de archivos puede inferir tu zona aproximada, pero no recibe tus coordenadas exactas.</td></tr>
+<tr><td><b>Cuenta</b> (opcional): nombre y email de Google, o email y contraseña</td><td>Iniciar sesión, asociar tus fotos y reportes, y reconocer al administrador.</td><td>Firebase Authentication (Google). Las contraseñas las gestiona Google; nosotros nunca las vemos. También guardamos tu id, email, nombre y fechas de alta y último acceso en nuestra base (Netlify).</td></tr>
+<tr><td><b>Fotos de productos</b> que subas</td><td>Mostrar la foto del producto a toda la comunidad, previa revisión.</td><td>Netlify. Mientras están pendientes se asocian a tu email (si tenías sesión iniciada) para poder moderarlas. Una vez aprobadas, la foto queda sin datos personales.</td></tr>
+<tr><td><b>Reportes de precio</b></td><td>Corregir errores en los precios.</td><td>Netlify: producto, comercio, precio, precio real y nota que escribas, fecha y tu email si tenías sesión iniciada.</td></tr>
+<tr><td><b>Cámara</b></td><td>Escanear códigos de barras y sacar fotos de productos.</td><td>El escaneo se hace en tu dispositivo; no se guardan imágenes salvo la foto que decidas enviar.</td></tr>
+<tr><td><b>Contador anónimo de visitas</b></td><td>Saber cuántas personas usan la app por día.</td><td>Netlify. Es un número por día: no guarda identificadores ni datos personales.</td></tr>
+<tr><td><b>Preferencias y progreso</b>: puntos, nivel, lista de compras, alertas de precio, idioma, tema, modo letra grande, metas y ahorro</td><td>Que la app funcione y recuerde tus ajustes.</td><td>Almacenamiento local de tu dispositivo (localStorage). Se borran si borrás los datos del navegador/app.</td></tr>
+<tr><td><b>Notificaciones</b> (si das permiso)</td><td>Avisarte cuando cambia el precio de un producto de tu lista.</td><td>Se generan en tu dispositivo.</td></tr>
+</table>
+<p>No pedimos ni guardamos documentos de identidad, datos bancarios ni de tarjetas. No usamos la app para saber si sos jubilado ni para otros datos sensibles: los ajustes de accesibilidad quedan solo en tu dispositivo.</p>
+
+<h2>3. Servicios de terceros que intervienen</h2>
+<table>
+<tr><th>Servicio</th><th>Qué recibe</th></tr>
+<tr><td><b>Netlify</b> (hosting, funciones y almacenamiento)</td><td>Tu dirección IP y datos técnicos del navegador en los registros de acceso; los datos que enviás a la app (fotos, reportes, cuenta).</td></tr>
+<tr><td><b>Google / Firebase Authentication</b></td><td>Los datos del inicio de sesión (email, nombre, foto de perfil de Google si usás Google).</td></tr>
+<tr><td><b>GitHub Pages</b></td><td>Tu IP al descargar los archivos de precios actualizados.</td></tr>
+<tr><td><b>OpenStreetMap</b> (mapas) y <b>unpkg</b> (librerías del mapa y del escáner)</td><td>Tu IP y las zonas del mapa que mirás.</td></tr>
+<tr><td><b>OSRM</b> (router.project-osrm.org)</td><td>Cuando pedís “Ver ruta en el mapa”, se envían las coordenadas de tu punto de partida y de los comercios del recorrido para trazar las calles.</td></tr>
+<tr><td><b>Google Maps</b></td><td>Solo si tocás “Navegar con Google Maps”: se abre Google Maps con el recorrido y se rige por la política de Google.</td></tr>
+</table>
+<p>Cada servicio tiene su propia política de privacidad. Algunos de ellos pueden almacenar datos fuera de Argentina (por ejemplo, en Estados Unidos).</p>
+
+<h2>4. Origen de los precios</h2>
+<p>Los precios provienen del <b>Sistema Electrónico de Publicidad de Precios Argentinos (SEPA)</b>, datos abiertos del Gobierno de la República Argentina (Ministerio de Economía), informados por los propios comercios. Thrift es un proyecto independiente: <b>no está afiliado ni respaldado</b> por el Gobierno ni por ninguno de los comercios mencionados. Los precios son <b>referenciales</b> y pueden diferir de los de la góndola.</p>
+
+<h2>5. Cuánto tiempo conservamos los datos</h2>
+<ul>
+<li>Datos de cuenta: mientras tu cuenta exista. Al eliminarla se borran tu registro y tus reportes y fotos pendientes asociados.</li>
+<li>Fotos aprobadas: quedan en la app como contenido de la comunidad, sin datos personales asociados.</li>
+<li>Registros técnicos de Netlify: según la política del proveedor.</li>
+<li>Datos locales: hasta que borres los datos de la app o del navegador.</li>
+</ul>
+
+<h2>6. Tus derechos y cómo ejercerlos</h2>
+<p>Podés acceder, rectificar, actualizar y suprimir tus datos personales. Para <b>eliminar tu cuenta y tus datos</b>: iniciá sesión en la app y andá a <b>Perfil → Eliminar mi cuenta</b>. Para cualquier otro pedido, usá el contacto indicado más abajo.</p>
+<p>La <b>Agencia de Acceso a la Información Pública</b> (AAIP), órgano de control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos de quienes consideren vulnerados sus derechos (<a href="https://www.argentina.gob.ar/aaip" rel="noopener">argentina.gob.ar/aaip</a>).</p>
+
+<h2>7. Menores de edad</h2>
+<p>Thrift no está dirigida a menores de 13 años y no recopilamos a sabiendas datos de menores de esa edad. Si creés que un menor nos envió datos, contactanos para eliminarlos.</p>
+
+<h2>8. Seguridad</h2>
+<p>Usamos conexiones cifradas (HTTPS), verificación de identidad con Firebase, y acceso restringido al panel de administración. Ningún sistema es 100 % seguro, pero limitamos los datos que recopilamos para reducir riesgos.</p>
+
+<h2>9. Cambios en esta política</h2>
+<p>Si cambiamos esta política, actualizaremos la fecha de arriba y, si el cambio es importante, te lo avisaremos en la app.</p>
+
+<h2>10. Contacto</h2>
+<p>Responsable: <b>Thrift</b> (proyecto independiente, Argentina).<br>Consultas y pedidos sobre tus datos: <b id="mail">escribinos desde el panel de la app</b>.</p>
+<script src="legal.js"></script>
+</body></html>

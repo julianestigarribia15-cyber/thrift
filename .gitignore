@@ -1,0 +1,6 @@
+data/
+node_modules/
+*.zip
+.netlify/
+__pycache__/
+etl/fotos*.json

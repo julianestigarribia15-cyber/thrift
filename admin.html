@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Thrift · Administrador</title>
+<style>body{font-family:system-ui;margin:0;padding:14px;background:#f4f7f5;max-width:760px;margin:auto}.c{background:#fff;border-radius:14px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:center}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.k div{background:#fff;border-radius:14px;padding:12px;text-align:center}.k b{display:block;font-size:26px;color:#047857}img{width:120px;height:120px;object-fit:contain;background:#eee;border-radius:10px}button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;margin-right:6px;cursor:pointer}.ok{background:#059669;color:#fff}.no{background:#fee2e2;color:#991b1b}input{padding:10px;border:1px solid #ccc;border-radius:10px}small{color:#666}</style></head>
+<body><h2>🛠️ Thrift · Administrador</h2>
+<div id="login"><button class="ok" id="bg" style="display:none" onclick="google()">Entrar con Google</button> <input id="k" type="password" placeholder="o clave de administrador"> <button class="ok" onclick="entrar()">Entrar</button></div>
+<div id="app" style="display:none"><div class="k" id="st"></div><h3>Visitas (últimos días)</h3><div id="vis"></div><h3>🚩 Reportes de precio</h3><div id="rep"></div><h3>📷 Fotos pendientes</h3><div id="l"></div></div>
+<script src="firebase-config.js"></script>
+<script>
+let USER=null, KEY='';
+const $=id=>document.getElementById(id);
+async function h(){const x={'content-type':'application/json'};if(USER)x.authorization='Bearer '+await USER.getIdToken();return x}
+async function api(path,body){const r=await fetch(path+(KEY?(path.includes('?')?'&':'?')+'key='+encodeURIComponent(KEY):''),{method:body?'POST':'GET',headers:await h(),body:body?JSON.stringify(body):undefined});if(!r.ok)throw 0;return r.json()}
+async function entrar(){KEY=$('k').value;try{await api('/api/stats');$('login').style.display='none';$('app').style.display='';todo()}catch(e){alert('No autorizado')}}
+async function todo(){
+ const s=await api('/api/stats');$('st').innerHTML=`<div><b>${s.usuarios}</b>usuarios</div><div><b>${s.fotosPendientes}</b>fotos por revisar</div><div><b>${s.fotosAprobadas}</b>fotos aprobadas</div><div><b>${s.reportes}</b>reportes</div>`;
+ $('vis').innerHTML=s.visitas.map(v=>`${v.dia}: <b>${v.n}</b>`).join('<br>')||'<small>Todavía no hay visitas registradas</small>';
+ const r=await api('/api/reportes');$('rep').innerHTML=r.length?'':'<small>Sin reportes 🎉</small>';
+ r.forEach(x=>{const e=document.createElement('div');e.className='c';e.innerHTML=`<div style="flex:1"><b>EAN ${x.ean}</b> · ${x.tienda}<br>Precio en app: $${x.precio}${x.real?' · real: $'+x.real:''}<br><small>${x.tipo} · ${x.nota||''} · ${x.por} · ${x.ts.slice(0,10)}</small></div><button class="ok">Resuelto</button>`;e.querySelector('button').onclick=async()=>{await api('/api/reportes',{accion:'resolver',id:x.id});e.remove()};$('rep').appendChild(e)});
+ const d=await api('/api/admin');$('l').innerHTML=d.length?'':'<small>No hay fotos para revisar 🎉</small>';
+ d.forEach(f=>{const e=document.createElement('div');e.className='c';e.innerHTML=`<img src="${f.img}"><div><b>EAN ${f.ean}</b><br><small>Subida por: ${f.por}</small><p>¿Es la foto del producto? Sin personas ni texto ofensivo.</p><button class="ok">Aprobar</button><button class="no">Rechazar</button></div>`;
+  const[a,b]=e.querySelectorAll('button');a.onclick=()=>m(f.id,'aprobar',e);b.onclick=()=>m(f.id,'rechazar',e);$('l').appendChild(e)})}
+async function m(id,accion,e){await api('/api/admin',{accion,id});e.remove()}
+// Google (solo si Firebase está configurado)
+if(window.FIREBASE_CONFIG){$('bg').style.display='';const js=u=>new Promise((o,n)=>{const s=document.createElement('script');s.src=u;s.onload=o;s.onerror=n;document.head.appendChild(s)});
+ Promise.all([js('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')]).then(()=>js('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js')).then(()=>{firebase.initializeApp(window.FIREBASE_CONFIG);firebase.auth().onAuthStateChanged(async u=>{USER=u;if(u){try{await api('/api/stats');$('login').style.display='none';$('app').style.display='';todo()}catch(e){}}})})}
+async function google(){try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){alert('No pude iniciar sesión')}}
+</script></body></html>
