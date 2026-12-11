@@ -1,5 +1,5 @@
 // Service worker de Thrift: la app abre y funciona sin internet con los últimos datos vistos.
-const V = 'thrift-v5';
+const V = 'thrift-v6';
 const SHELL = ['./', 'index.html', 'app.js', 'extras.js', 'trad.js', 'recetas.js', 'recetas2.js', 'recetas3.js', 'recetas4.js', 'recetas_en.js', 'menu.js', 'privacidad.html', 'terminos.html', 'i18n.js', 'firebase-config.js', 'style.css', 'logo.svg', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const MAX_MAPA = 500;
@@ -37,8 +37,13 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => { guardar(V + '-mapa', req, res); recortar(V + '-mapa', MAX_MAPA); return res; }).catch(() => new Response('', { status: 504 }))));
     return;
   }
-  // Código de la app y librerías: copia primero y se actualiza por detrás
-  if (u.origin === location.origin || u.hostname === 'unpkg.com') {
+  // Código de la app: red primero (siempre la versión nueva); sin internet, la copia guardada
+  if (u.origin === location.origin) {
+    e.respondWith(fetch(req).then(res => guardar(V + '-shell', req, res)).catch(() => caches.match(req).then(r => r || new Response('', { status: 504 }))));
+    return;
+  }
+  // Librerías externas (mapa, escáner): copia primero y se actualiza por detrás
+  if (u.hostname === 'unpkg.com') {
     e.respondWith(caches.match(req).then(r => { const red = fetch(req).then(res => guardar(V + '-shell', req, res)).catch(() => r); return r || red; }));
   }
 });

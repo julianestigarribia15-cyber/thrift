@@ -93,7 +93,7 @@ function pintarPerfil() {
   <div class="temas">${TEMAS.map((c, i) => `<button class="tema ${i == Math.min(tema, n) ? 'sel' : ''} ${i > n ? 'lock' : ''}" style="background:${c}" onclick="setTema(${i})">${i > n ? '🔒' : ''}<span>${t('temas')[i]}</span></button>`).join('')}</div>
   <h2>${t('insignias')}</h2><div class="grid3">${INSIGNIAS.map((i, k) => `<div class="card badge ${i[1](G) || window.ES_ADMIN ? 'on' : ''}"><i>${i[0]}</i><span>${t('ins')[k]}</span></div>`).join('')}</div>
   <h2>${t('comoSumo')}</h2><div class="card muted">${t('comoSumoT')}</div>
-  <div id="xLegal"></div><p class="muted" style="margin:18px 2px">${t('creditos')}</p>`;
+  <div id="xLegal"></div><p class="muted" style="margin:18px 2px">${t('creditos')}</p><p class="muted" style="margin:4px 2px;font-size:11px">Thrift v6 · 2026-12-11</p>`;
   extrasPerfil();
 }
 

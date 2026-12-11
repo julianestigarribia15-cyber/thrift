@@ -170,7 +170,10 @@ function pintarCuenta() {
   <input id="lgE" type="email" placeholder="${t('emailPh')}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px;font-size:16px;background:var(--card);color:var(--tx)"><input id="lgP" type="password" placeholder="${t('passPh')}" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:16px;background:var(--card);color:var(--tx)">
   <div class="row" style="margin-top:8px;gap:8px"><button class="btn sec" onclick="loginMail(false)">${t('loginE')}</button><button class="btn sec" onclick="loginMail(true)">${t('crear')}</button></div></div>`;
 }
-async function loginGoogle() { try { await cargarFirebase(); await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { toast(t('errLogin')); } }
+async function loginGoogle() {
+  try { await cargarFirebase(); const pr = new firebase.auth.GoogleAuthProvider(); try { await fbAuth.signInWithPopup(pr); } catch (e) { if (/popup|operation-not-supported|web-storage/.test(e.code || '')) await fbAuth.signInWithRedirect(pr); else throw e; } }
+  catch (e) { toast(t('errLogin') + ' (' + (e.code || e.message || '?') + ')'); }
+}
 async function loginMail(nueva) { try { await cargarFirebase(); const e = $('#lgE').value.trim(), p = $('#lgP').value; await (nueva ? fbAuth.createUserWithEmailAndPassword(e, p) : fbAuth.signInWithEmailAndPassword(e, p)); } catch (e) { toast(t('errLogin')); } }
 cargarFirebase().catch(() => {});
 
@@ -189,7 +192,7 @@ addEventListener('online', estadoRed); addEventListener('offline', estadoRed); e
 let _instalar = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); _instalar = e; const el = $('#xInstalar'); if (el) pintarInstalar(); });
 function pintarInstalar() { const el = $('#xInstalar'); if (!el) return; el.innerHTML = _instalar ? `<button class="btn sec" style="margin-bottom:12px" onclick="_instalar.prompt();_instalar=null;pintarInstalar()">${t('instalar')}</button>` : ''; }
-if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/^(localhost|127\.)/.test(location.hostname)) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/^(localhost|127\.)/.test(location.hostname)) { const hab = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('/sw.js').then(r => r.update()).catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (hab && !window._recarga) { window._recarga = 1; location.reload(); } }); }
 // atajos de la app (manifest)
 { const q = new URLSearchParams(location.search); if (q.get('v') == 'lista') setTimeout(() => irA('lista'), 2200); if (q.get('escanear')) setTimeout(() => escanear(), 2200); }
 
