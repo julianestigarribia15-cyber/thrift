@@ -62,7 +62,7 @@ const NIV = [0, 100, 300, 700, 1500], NIV_IC = ['🌱', '🎯', '🧠', '🏅', 
 const INSIGNIAS = [['🔎', g => g.log.includes('lista_ok')], ['🔥', g => g.racha >= 3], ['⚡', g => g.racha >= 7], ['💰', g => g.ahorro >= 10000], ['🎓', g => g.lecc.length >= 3], ['🛍️', g => g.compras >= 3]];
 let G = LS('th_game', { pts: 0, racha: 0, ult: '', ahorro: 0, compras: 0, lecc: [], log: [], dia: {} });
 const hoy = () => new Date().toISOString().slice(0, 10);
-function nivel() { let n = 0; NIV.forEach((x, i) => { if (G.pts >= x) n = i; }); return n; }
+function nivel() { if (window.ES_ADMIN) return NIV.length - 1; let n = 0; NIV.forEach((x, i) => { if (G.pts >= x) n = i; }); return n; }
 function pts(n, motivo, unaVezPorDia) {
   if (unaVezPorDia) { const k = motivo + hoy(); if (G.log.includes(k)) return; G.log.push(k); }
   const antes = nivel(), insA = INSIGNIAS.filter(i => i[1](G)).length;
@@ -91,7 +91,7 @@ function pintarPerfil() {
   <div class="set" style="margin:0"><div class="row" onclick="setGrande()"><div><b style="margin:0">${t('grande')}</b><div class="muted">${t('grandeD')}</div></div><span class="tag ${grande ? 'g' : ''}">${grande ? t('act') : t('activar')}</span></div></div></div>
   <h2>${t('colores')}</h2><div class="muted" style="margin:-4px 2px 8px">${t('coloresD')}</div>
   <div class="temas">${TEMAS.map((c, i) => `<button class="tema ${i == Math.min(tema, n) ? 'sel' : ''} ${i > n ? 'lock' : ''}" style="background:${c}" onclick="setTema(${i})">${i > n ? '🔒' : ''}<span>${t('temas')[i]}</span></button>`).join('')}</div>
-  <h2>${t('insignias')}</h2><div class="grid3">${INSIGNIAS.map((i, k) => `<div class="card badge ${i[1](G) ? 'on' : ''}"><i>${i[0]}</i><span>${t('ins')[k]}</span></div>`).join('')}</div>
+  <h2>${t('insignias')}</h2><div class="grid3">${INSIGNIAS.map((i, k) => `<div class="card badge ${i[1](G) || window.ES_ADMIN ? 'on' : ''}"><i>${i[0]}</i><span>${t('ins')[k]}</span></div>`).join('')}</div>
   <h2>${t('comoSumo')}</h2><div class="card muted">${t('comoSumoT')}</div>
   <div id="xLegal"></div><p class="muted" style="margin:18px 2px">${t('creditos')}</p>`;
   extrasPerfil();

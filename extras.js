@@ -147,12 +147,18 @@ function extrasPerfil() {
 
 // ---------- cuentas (Firebase Auth) ----------
 let USER = null, ROL = null, fbAuth = null;
+window.ES_ADMIN = !!LS('th_admin', false);  // la cuenta administradora tiene todos los niveles, colores e insignias desbloqueados
 async function cargarFirebase() {
   if (!window.FIREBASE_CONFIG || fbAuth) return;
   const js = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   await js('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'); await js('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
   firebase.initializeApp(window.FIREBASE_CONFIG); fbAuth = firebase.auth();
-  fbAuth.onAuthStateChanged(async u => { USER = u; ROL = null; if (u) { try { const r = await fetch('/api/yo', { method: 'POST', headers: await authHeaders() }); if (r.ok) ROL = (await r.json()).rol; } catch (e) { /* */ } } pintarCuenta(); });
+  fbAuth.onAuthStateChanged(async u => {
+    USER = u; ROL = null; let ok = !u;                       // sin sesión: se sabe que no es admin
+    if (u) { try { const r = await fetch('/api/yo', { method: 'POST', headers: await authHeaders() }); if (r.ok) { ROL = (await r.json()).rol; ok = true; } } catch (e) { /* sin internet: se deja como estaba */ } }
+    if (ok) { const adm = ROL == 'admin'; if (adm != window.ES_ADMIN) { window.ES_ADMIN = adm; SV('th_admin', adm); aplicarPerfil(); pintarPerfil(); } }
+    pintarCuenta();
+  }); if (r.ok) ROL = (await r.json()).rol; } catch (e) { /* */ } } if (u || navigator.onLine) { const adm = ROL == 'admin'; if (adm != window.ES_ADMIN && (u || window.ES_ADMIN)) { if (u || !adm) { window.ES_ADMIN = adm; SV('th_admin', adm); aplicarPerfil(); pintarPerfil(); } } } pintarCuenta(); });
 }
 async function authHeaders() { const h = { 'content-type': 'application/json' }; try { if (USER) h.authorization = 'Bearer ' + await USER.getIdToken(); } catch (e) { /* */ } return h; }
 function pintarCuenta() {
