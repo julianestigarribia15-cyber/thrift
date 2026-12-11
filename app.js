@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Thrift — precios reales SEPA. stores: [cadena,nombre,tipo,dir,lat,lng,loc,prov,rubro]; products: [ean,desc,marca,cant,uni,foto]
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const LOC = () => lang == 'en' ? 'en-US' : 'es-AR';
@@ -93,7 +94,7 @@ function pintarPerfil() {
   <div class="temas">${TEMAS.map((c, i) => `<button class="tema ${i == Math.min(tema, n) ? 'sel' : ''} ${i > n ? 'lock' : ''}" style="background:${c}" onclick="setTema(${i})">${i > n ? '🔒' : ''}<span>${t('temas')[i]}</span></button>`).join('')}</div>
   <h2>${t('insignias')}</h2><div class="grid3">${INSIGNIAS.map((i, k) => `<div class="card badge ${i[1](G) || window.ES_ADMIN ? 'on' : ''}"><i>${i[0]}</i><span>${t('ins')[k]}</span></div>`).join('')}</div>
   <h2>${t('comoSumo')}</h2><div class="card muted">${t('comoSumoT')}</div>
-  <div id="xLegal"></div><p class="muted" style="margin:18px 2px">${t('creditos')}</p><p class="muted" style="margin:4px 2px;font-size:11px">Thrift v6 · 2026-12-11</p>`;
+  <div id="xLegal"></div><p class="muted" style="margin:18px 2px">${t('creditos')}</p><p class="muted" style="text-align:center;font-size:12px;margin:14px 0 4px">${t('creditoApp')}</p><p class="muted" style="margin:4px 2px;font-size:11px;text-align:center">v6 · 2026-12-11</p>`;
   extrasPerfil();
 }
 

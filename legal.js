@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Páginas legales: contacto público + idioma (español / inglés).
 const MAIL_CONTACTO = 'julianestigarribia15@gmail.com';
 const mailHtml = '<a href="mailto:' + MAIL_CONTACTO + '">' + MAIL_CONTACTO + '</a>';

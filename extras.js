@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Extras de Thrift: precio por kg/litro, alertas, escáner, reportes de precio, metas semanales, compartir y cuentas (Firebase).
 Object.assign(D.es, {
   porKg: 'por kg', porL: 'por litro', porU: 'por unidad',

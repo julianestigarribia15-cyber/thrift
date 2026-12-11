@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Más ingredientes y recetas (parte 1: desayunos, meriendas, arroz, pastas, legumbres, tartas).
 // R(id, tipo, tags, minutos, 'ingrediente:gramos_por_persona ...', nombre ES, nombre EN, 'paso | paso', 'step | step', tip ES, tip EN)
 // tipo: d = desayuno/merienda, p = plato principal. tags: blando, veg (sin carne ni pescado), rapido.

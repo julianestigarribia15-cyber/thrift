@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Traducciones ES / EN. t('clave', ...args). Los nombres de productos y comercios no se traducen (vienen de SEPA).
 let lang = (() => { try { const s = JSON.parse(localStorage.getItem('th_lang')); if (s) return s; } catch (e) { /* */ } return (navigator.language || 'es').slice(0, 2) == 'en' ? 'en' : 'es'; })();
 if (!['es', 'en'].includes(lang)) lang = 'es';
@@ -31,6 +32,7 @@ const D = {
     comoSumo: '¿Cómo sumo puntos?', comoSumoT: '📅 Entrá cada día (+10 y más por racha)<br>🛒 Armá tu lista y compará (+5)<br>✅ Registrá tu compra (+25 y se suma lo ahorrado)<br>🎓 Respondé las preguntas de Aprender (+10)<br>📷 Sumá fotos de productos (+15)',
     // aprender
     sim: m => `Comparando precios se puede bajar ~12% el gasto:`, porMes: 'por mes', porAnio: 'por año', necesidades: 'Necesidades', gustos: 'Gustos', ahorro: 'Ahorro', casi: '❌ Casi. Probá de nuevo.',
+    creditoApp: 'Thrift · Creada por Julián Estigarribia<br>© 2026 · Todos los derechos reservados',
     creditos: 'Precios: SEPA – Secretaría de Comercio (datos abiertos). Fotos: Open Food Facts, Open Beauty Facts y Open Products Facts (CC-BY-SA). Mapa © OpenStreetMap.',
     niveles: ['Ahorrista', 'Cazaofertas', 'Experto', 'Maestro', 'Leyenda'], temas: ['Verde', 'Azul', 'Naranja', 'Violeta', 'Dorado'],
     ins: ['Primera comparación', '3 días seguidos', '7 días seguidos', '$10.000 ahorrados', '3 lecciones', '3 compras registradas'],
@@ -67,6 +69,7 @@ const D = {
     ajustes: 'Settings', idioma: 'Language', tema: 'Theme', t_auto: 'Auto', t_claro: 'Light', t_oscuro: 'Dark', grande: '🔠 Large text and buttons', grandeD: 'Easier to read and tap. Great for older adults.', act: 'On', activar: 'Turn on',
     comoSumo: 'How do I earn points?', comoSumoT: '📅 Open the app daily (+10 and streak bonus)<br>🛒 Build your list and compare (+5)<br>✅ Log your purchase (+25 and savings add up)<br>🎓 Answer the Learn questions (+10)<br>📷 Add product photos (+15)',
     sim: m => `By comparing prices you can cut spending by ~12%:`, porMes: 'per month', porAnio: 'per year', necesidades: 'Needs', gustos: 'Wants', ahorro: 'Savings', casi: '❌ Almost. Try again.',
+    creditoApp: 'Thrift · Created by Julián Estigarribia<br>© 2026 · All rights reserved',
     creditos: 'Prices: SEPA – Argentine Secretariat of Commerce (open data). Photos: Open Food Facts, Open Beauty Facts and Open Products Facts (CC-BY-SA). Map © OpenStreetMap.',
     niveles: ['Saver', 'Deal hunter', 'Expert', 'Master', 'Legend'], temas: ['Green', 'Blue', 'Orange', 'Violet', 'Gold'],
     ins: ['First comparison', '3-day streak', '7-day streak', '$10,000 saved', '3 lessons', '3 purchases logged'],

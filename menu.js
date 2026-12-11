@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Platos y menú semanal a partir de tu lista de compras (reglas propias, sin IA ni servidores).
 Object.assign(D.es, {
   mTit: '🍽️ Platos y menú', mCard: 'Platos y menú de la semana', mCardD: 'Armamos platos con lo que ponés en tu lista, con su receta y sus nutrientes.',

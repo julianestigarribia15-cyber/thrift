@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Traducción aproximada de nombres de productos del español al inglés (para quien usa la app en inglés).
 // Se traducen las palabras comunes; las marcas y palabras que no están en la tabla quedan como vienen.
 const TRAD = {

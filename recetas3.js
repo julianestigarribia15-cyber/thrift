@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Recetas parte 2: sopas, verduras, huevos y guisos.
 // ================= SOPAS Y CREMAS =================
 R('p60', 'p', 'veg blando', 35, 'zanahoria:200 papa:80 cebolla:30 aceite:5 leche:50', 'Crema de zanahoria', 'Cream of carrot soup',

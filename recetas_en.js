@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Traducción al inglés de los ingredientes y las 33 recetas originales (las recetas nuevas ya traen su inglés).
 const ING_EN = {
   arroz: 'Rice', fideos: 'Pasta / noodles', polenta: 'Polenta (cornmeal)', pan: 'Bread / toast', avena: 'Oats', lentejas: 'Lentils', garbanzos: 'Chickpeas', porotos: 'Beans', arvejas: 'Peas',

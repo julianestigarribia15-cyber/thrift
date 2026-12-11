@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Recetas parte 3: pollo, carne, cerdo, pescado, embutidos, sándwiches.
 // ================= POLLO =================
 R('p94', 'p', '', 55, 'pollo:150 papa:200 cebolla:40 tomatetriturado:60 morron:30 aceite:8', 'Pollo a la cacerola con papas', 'Chicken and potato casserole',

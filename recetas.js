@@ -1,3 +1,4 @@
+/*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Ingredientes (valores nutricionales aproximados cada 100 g / 100 ml, en crudo o como se compra) y recetas.
 // ING[clave] = { n: nombre, re: regex para reconocer el producto en tu carrito, v: [kcal, prot g, carb g, grasa g, fibra g, calcio mg, hierro mg, vit D µg, vit B12 µg, vit C mg], ... }
 // Fuentes de referencia: tablas de composición de alimentos (USDA FoodData Central / ARGENFOODS), redondeadas. Son valores orientativos.
