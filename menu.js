@@ -33,6 +33,52 @@ Object.assign(D.en, {
   nk: { kcal: 'Calories', prot: 'Protein', carb: 'Carbs', grasa: 'Fat', fibra: 'Fiber', ca: 'Calcium', fe: 'Iron', vd: 'Vitamin D', b12: 'Vitamin B12', vc: 'Vitamin C' }
 });
 
+Object.assign(D.es, {
+  mCard: 'Platos y menú de la semana o del mes', mBtn: '🍽️ Armar platos y menú (semana o mes)', mTabS: 'Menú armado', mVeg: 'Vegetariano', mVegan: 'Vegano',
+  mPlazo: 'Armar el menú para', mSem: 'Una semana', mMes: 'Un mes (30 días)', mSemN: n => `Semana ${n}`, mCostoMes: 'Costo estimado de la compra para el mes', mSemT: 'Promedio diario', 
+  mMesNota: 'Está todo sumado en una sola lista. Lo fresco (frutas, verduras, lácteos, carnes) conviene comprarlo cada semana para que no se eche a perder.',
+  mAlerT: '¿Sos alérgico o intolerante a algún alimento?', mAlerNada: '✅ No soy alérgico a nada', mAlerOtro: '➕ Otro ingrediente que no como…',
+  mAlerNota: 'Tocá lo que NO podés comer y lo tacho de todos tus platos y menús (tocalo de nuevo para sacarlo). Es una ayuda, no un diagnóstico: revisá siempre las etiquetas de los productos (“puede contener trazas de…”) y, si sos celíaco, buscá el logo “Sin TACC”.',
+  mAlerSin: 'Ninguna receta de la app lleva mariscos, sésamo, mostaza, apio ni sulfitos como ingrediente, pero igual revisá las etiquetas de lo que comprás.',
+  mSinPlatos: 'Con esas restricciones no encontré platos suficientes. Probá sacar alguna.', mVeganB12: 'Dieta vegana: la vitamina B12 no está en alimentos vegetales, hay que suplementarla. Consultá con un médico o nutricionista.', mQuitar: 'Quitar'
+});
+Object.assign(D.en, {
+  mCard: 'Meals and weekly or monthly menu', mBtn: '🍽️ Build meals & menu (week or month)', mTabS: 'Menu', mVeg: 'Vegetarian', mVegan: 'Vegan',
+  mPlazo: 'Build the menu for', mSem: 'One week', mMes: 'One month (30 days)', mSemN: n => `Week ${n}`, mCostoMes: 'Estimated shopping cost for the month', mSemT: 'Daily average',
+  mMesNota: 'Everything is added up in one list. Fresh food (fruit, vegetables, dairy, meat) is better bought every week so it does not spoil.',
+  mAlerT: 'Are you allergic or intolerant to any food?', mAlerNada: '✅ I am not allergic to anything', mAlerOtro: '➕ Another ingredient I do not eat…',
+  mAlerNota: 'Tap what you CANNOT eat and I will cross it out of all your meals and menus (tap again to undo). This is a help, not a diagnosis: always check product labels (“may contain traces of…”) and, if you are celiac, look for the “Sin TACC” logo.',
+  mAlerSin: 'No recipe in the app uses shellfish, sesame, mustard, celery or sulphites as an ingredient, but still check the labels of what you buy.',
+  mSinPlatos: 'I could not find enough meals with those restrictions. Try removing one.', mVeganB12: 'Vegan diet: vitamin B12 is not found in plant foods, it must be supplemented. Ask a doctor or dietitian.', mQuitar: 'Remove'
+});
+// alergias e intolerancias: cada una bloquea los ingredientes (claves de ING) que la contienen
+const ALERG = [
+  ['gluten', 'Gluten (trigo, avena, cebada, centeno · TACC)', 'Gluten (wheat, oats, barley, rye)', ['fideos', 'pan', 'avena', 'harina', 'tapas', 'hamburguesa', 'salchichas', 'chorizo', 'lechevegetal']],
+  ['lacteos', 'Leche y lácteos (proteína o lactosa)', 'Milk and dairy (protein or lactose)', ['leche', 'yogur', 'queso', 'quesocremoso', 'ricota', 'manteca', 'crema', 'dulceleche', 'lechepolvo']],
+  ['huevo', 'Huevo', 'Egg', ['huevo']],
+  ['mani', 'Maní', 'Peanut', ['mani']],
+  ['frutossecos', 'Frutos secos (nuez, almendra, avellana…)', 'Tree nuts (walnut, almond, hazelnut…)', ['nueces', 'lechevegetal']],
+  ['soja', 'Soja', 'Soy', ['hamburguesa', 'salchichas', 'lechevegetal']],
+  ['pescado', 'Pescado', 'Fish', ['atun', 'sardinas', 'merluza']],
+  ['mariscos', 'Mariscos (camarón, calamar, mejillón…)', 'Shellfish (shrimp, squid, mussels…)', []],
+  ['sesamo', 'Sésamo', 'Sesame', []],
+  ['mostaza', 'Mostaza', 'Mustard', []],
+  ['apio', 'Apio', 'Celery', []],
+  ['sulfitos', 'Sulfitos', 'Sulphites', []],
+  ['legumbres', 'Legumbres (lenteja, garbanzo, poroto, arveja)', 'Legumes (lentil, chickpea, bean, pea)', ['lentejas', 'garbanzos', 'porotos', 'arvejas']],
+  ['maiz', 'Maíz', 'Corn', ['polenta', 'choclo', 'choclofresco']],
+  ['tomate', 'Tomate', 'Tomato', ['tomate', 'tomatetriturado']],
+  ['citricos', 'Cítricos (naranja, mandarina, limón)', 'Citrus (orange, mandarin, lemon)', ['naranja', 'mandarina', 'limon']],
+  ['banana', 'Banana', 'Banana', ['banana']],
+  ['frutilla', 'Frutilla', 'Strawberry', ['frutilla']],
+  ['durazno', 'Durazno', 'Peach', ['durazno']],
+  ['palta', 'Palta', 'Avocado', ['palta']],
+  ['vacuna', 'Carne vacuna', 'Beef', ['carne', 'hamburguesa', 'higado', 'chorizo']],
+  ['cerdo', 'Cerdo', 'Pork', ['cerdo', 'jamon', 'chorizo', 'salchichas']],
+  ['pollo', 'Pollo', 'Chicken', ['pollo']]
+];
+// no veganos: carne, pescado, huevo, lácteos, miel y masas que suelen llevar grasa animal
+const NO_VEGANO = new Set(['pollo', 'carne', 'cerdo', 'atun', 'sardinas', 'huevo', 'leche', 'yogur', 'queso', 'quesocremoso', 'ricota', 'manteca', 'jamon', 'chorizo', 'salchichas', 'hamburguesa', 'merluza', 'higado', 'lechepolvo', 'dulceleche', 'crema', 'tapas']);
 // ---------- cálculo ----------
 const OBJ = {
   general: { kcal: 2000, prot: 60, ca: 1000, fe: 12, fibra: 25, vd: 15, b12: 2.4, vc: 80 },
@@ -60,7 +106,7 @@ const EN = () => lang == 'en';
 const RN = r => (EN() && r.ne) || r.n, RP = r => (EN() && r.pasosEn) || r.pasos, RT = r => (EN() && r.tipEn) || r.tip, IN = k => (EN() && ING[k].ne) || ING[k].n;
 const lugar = k => ING[k].lug == 'carn' ? t('mCarn') : t('mVerd');
 const peso = n => '$' + Math.round(n).toLocaleString(EN() ? 'en-US' : 'es-AR');
-let MCFG = Object.assign({ pers: 1, perfil: 'general', solo: false, eco: false, ord: 'lista', tab: 'platos', seed: 1 }, LS('th_menu', {}));
+let MCFG = Object.assign({ pers: 1, perfil: 'general', solo: false, eco: false, ord: 'lista', tab: 'platos', seed: 1, plazo: 'sem', alerg: [], evitar: [], alergOk: false }, LS('th_menu', {}));
 
 // ---------- costos aproximados ----------
 // Envasados: el producto más barato (por kg/l/unidad) entre las ofertas de tu zona (SEPA).
@@ -118,7 +164,7 @@ function costoPP(r, n = MCFG.pers) { // total a comprar para n personas (paquete
   return { v, ok };
 }
 const guardarM = () => SV('th_menu', MCFG);
-const objetivo = () => OBJ[MCFG.perfil == 'mayor' ? 'mayor' : MCFG.perfil == 'veg' ? 'veg' : 'general'];
+const objetivo = () => OBJ[MCFG.perfil == 'mayor' ? 'mayor' : (MCFG.perfil == 'veg' || MCFG.perfil == 'vegano') ? 'veg' : 'general'];
 
 const _nutCache = {};
 function nutR(r) { // nutrientes por persona
@@ -146,22 +192,28 @@ function qty(k, g) {
   if (g >= 1000) return (Math.round(g / 100) / 10).toString().replace('.', ',') + (x.liq ? ' l' : ' kg');
   return Math.round(g) + (x.liq ? ' ml' : ' g');
 }
-const aceptaPerfil = r => MCFG.perfil != 'veg' || r.tag.includes('veg');
+function bloqueados() { const s = new Set(MCFG.evitar || []); (MCFG.alerg || []).forEach(a => { const x = ALERG.find(y => y[0] == a); if (x) x[3].forEach(k => s.add(k)); }); return s; }
+const aceptaPerfil = r => {
+  if (MCFG.perfil == 'veg' && !r.tag.includes('veg')) return false;
+  if (MCFG.perfil == 'vegano' && r.ing.some(x => NO_VEGANO.has(x[0]))) return false;
+  const b = bloqueados(); return !b.size || !r.ing.some(x => b.has(x[0]));
+};
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const proteinaPrincipal = r => ['pollo', 'carne', 'cerdo', 'atun', 'sardinas', 'huevo'].find(k => r.ing.some(x => x[0] == k)) || 'veg';
 
 // Origen del plato: 'ar' = criollo/argentino, 'int' = internacional. Los platos nuevos traen el tag; los viejos se reconocen por el nombre.
 const AR_RE = /empanada|milanesa|locro|puchero|carbonada|choripán|gramajo|guiso|tuco|ñoquis|canelones|pastel de (papa|choclo)|humita|pascualina|tarta|bondiola|bife|asado|polenta|carrero|hígado|ensalada rusa|albóndigas|zapallitos rellenos|fideos con (manteca|crema|salsa fileto)/i;
 const esAr = r => r.tag.includes('ar') || (!r.tag.includes('int') && AR_RE.test(r.n));
-function armarSemana() {
-  const rnd = mulberry(MCFG.seed * 7919 + 13), disp = disponibles(), obj = objetivo(), usados = {}, dias = [];
+function armarSemana(nd = 7) {
+  const wk = nd / 7, lim = Math.ceil(wk) * 2, rnd = mulberry(MCFG.seed * 7919 + 13), disp = disponibles(), obj = objetivo(), usados = {}, dias = [];
   let prev = null, nAr = 0, nInt = 0; const prc = {};
   const mediana = {};
   if (MCFG.eco) ['d', 'p'].forEach(tp => { const v = RECETAS.filter(r => r.t == tp).map(r => costoPP(r).v).filter(x => x > 0).sort((a, b) => a - b); mediana[tp] = v.length ? v[v.length >> 1] : 1; });
   const elegir = (tipo, dia) => {
-    let c = RECETAS.filter(r => r.t == tipo && aceptaPerfil(r) && (usados[r.id] || 0) < 2);
+    let c = RECETAS.filter(r => r.t == tipo && aceptaPerfil(r) && (usados[r.id] || 0) < lim);
     if (MCFG.solo) { const sin = c.filter(r => cobertura(r, disp).falta.length == 0); const med = c.filter(r => cobertura(r, disp).f >= 0.6); c = sin.length >= 2 ? sin : med.length >= 2 ? med : c; }
     if (!c.length) c = RECETAS.filter(r => r.t == tipo && aceptaPerfil(r));
+    if (!c.length) return null;
     const prot = dia.reduce((a, s) => a + nutR(s).prot, 0);
     const sc = c.map(r => {
       const cb = cobertura(r, disp), n = nutR(r); let s = cb.f * 3 + rnd() * 0.6;
@@ -170,8 +222,8 @@ function armarSemana() {
       if (usados[r.id]) s -= 2.2;
       if (tipo == 'p') { // variedad: criollo primero, algo internacional, y no abusar de un mismo ingrediente principal (ej. huevo)
         const pr = proteinaPrincipal(r);
-        if (esAr(r)) s += nAr >= 9 ? 0.1 : 0.8; else if (r.tag.includes('int')) s += nInt >= 3 ? -0.6 : 0.45;
-        s -= 0.6 * (prc[pr] || 0); if (pr == 'huevo' && (prc.huevo || 0) >= 1) s -= 1;
+        if (esAr(r)) s += nAr >= 9 * wk ? 0.1 : 0.8; else if (r.tag.includes('int')) s += nInt >= 3 * wk ? -0.6 : 0.45;
+        s -= 0.6 * (prc[pr] || 0) / wk; if (pr == 'huevo' && (prc.huevo || 0) >= wk) s -= 1;
       }
       if (tipo == 'p' && prev && proteinaPrincipal(r) == prev) s -= 0.9;
       if (tipo == 'p' && prot + n.prot < obj.prot * 0.85) s += Math.min(0.8, n.prot / 50);
@@ -179,9 +231,9 @@ function armarSemana() {
     }).sort((a, b) => b.s - a.s);
     return sc[0].r;
   };
-  for (let d = 0; d < 7; d++) {
+  for (let d = 0; d < nd; d++) {
     const dia = []; prev = null;
-    for (const tipo of ['d', 'p', 'p']) { const r = elegir(tipo, dia); usados[r.id] = (usados[r.id] || 0) + 1; if (tipo == 'p') { prev = proteinaPrincipal(r); prc[prev] = (prc[prev] || 0) + 1; if (esAr(r)) nAr++; else if (r.tag.includes('int')) nInt++; } dia.push(r); }
+    for (const tipo of ['d', 'p', 'p']) { const r = elegir(tipo, dia); if (!r) continue; usados[r.id] = (usados[r.id] || 0) + 1; if (tipo == 'p') { prev = proteinaPrincipal(r); prc[prev] = (prc[prev] || 0) + 1; if (esAr(r)) nAr++; else if (r.tag.includes('int')) nInt++; } dia.push(r); }
     dias.push(dia);
   }
   return dias;
@@ -223,11 +275,12 @@ function pintarMenu() {
   cargarFrescos();
   const disp = disponibles(), obj = objetivo();
   const ctl = `<button class="mini" onclick="irA('lista')" style="margin-top:10px">${t('mVol')}</button><h2 style="margin-top:12px">${t('mTit')}</h2>
-  <div class="card"><div class="muted">${t('mPers')}</div>${chipsM([[1, '1'], [2, '2'], [3, '3'], [4, '4']], MCFG.pers, "setPers")}
-  <div class="muted">${t('mPerfil')}</div>${chipsM([['general', t('mGen')], ['mayor', t('mMay')], ['veg', t('mVeg')]], MCFG.perfil, "setPerfil")}
+  <div class="card"><div class="muted">${t('mPers')}</div>${chipsM([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(x => [x, '' + x]), MCFG.pers, "setPers")}
+  <div class="muted">${t('mPerfil')}</div>${chipsM([['general', t('mGen')], ['mayor', t('mMay')], ['veg', t('mVeg')], ['vegano', t('mVegan')]], MCFG.perfil, "setPerfil")}
+  ${htmlAlerg()}
   <label class="opt"><input type="checkbox" ${MCFG.solo ? 'checked' : ''} onchange="setM('solo',this.checked)"> ${t('mSolo')}</label>
   <label class="opt"><input type="checkbox" ${MCFG.eco ? 'checked' : ''} onchange="setM('eco',this.checked)"> ${t('mEco')}</label></div>
-  ${chipsM([['platos', t('mTabP')], ['semana', t('mTabS')]], MCFG.tab, "setTab")}${MCFG.tab == 'platos' ? chipsM([['lista', t('mOrdL')], ['precio', t('mOrdP')]], MCFG.ord, "setOrd") : ''}`;
+  ${chipsM([['platos', t('mTabP')], ['semana', t('mTabS')]], MCFG.tab, "setTab")}${MCFG.tab == 'platos' ? chipsM([['lista', t('mOrdL')], ['precio', t('mOrdP')]], MCFG.ord, "setOrd") : `<div class="muted" style="margin-top:6px">${t('mPlazo')}</div>${chipsM([['sem', t('mSem')], ['mes', t('mMes')]], MCFG.plazo, "setPlazo")}`}`;
   let cuerpo = '';
   if (MCFG.tab == 'platos') {
     let rs = RECETAS.filter(aceptaPerfil).map(r => ({ r, c: cobertura(r, disp), n: nutR(r) }));
@@ -240,26 +293,43 @@ function pintarMenu() {
   } else cuerpo = htmlSemana(disp, obj);
   el.innerHTML = ctl + cuerpo + `<p class="muted" style="margin:16px 2px">${t('mAviso')}</p>`;
 }
-const setOrd = v => setM('ord', v), setPers = v => setM('pers', +v), setPerfil = v => setM('perfil', v), setTab = v => setM('tab', v);
+const setOrd = v => setM('ord', v), setPers = v => setM('pers', +v), setPerfil = v => setM('perfil', v), setTab = v => setM('tab', v), setPlazo = v => setM('plazo', v);
+function htmlAlerg() {
+  const sel = MCFG.alerg || [], ev = MCFG.evitar || [];
+  const chips = ALERG.map(([id, es, en]) => `<button class="chip ${sel.includes(id) ? 'on' : ''}" style="${sel.includes(id) ? 'background:#dc2626;border-color:#dc2626;color:#fff;text-decoration:line-through' : ''}" onclick="togAlerg('${id}')">${sel.includes(id) ? '🚫 ' : ''}${EN() ? en : es}</button>`).join('');
+  const opts = Object.keys(ING).filter(k => !ev.includes(k)).map(k => `<option value="${k}">${IN(k)}</option>`).join('');
+  return `<div style="margin-top:10px"><div class="muted">${t('mAlerT')}</div>
+  <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><button class="chip ${!sel.length && !ev.length && MCFG.alergOk ? 'on' : ''}" onclick="alergNada()">${t('mAlerNada')}</button>${chips}</div>
+  ${ev.map(k => `<span class="tag" style="background:#fee2e2;color:#991b1b;text-decoration:line-through">${IN(k)} <a href="#" onclick="quitarEvitar('${k}');return false" style="text-decoration:none" aria-label="${t('mQuitar')}">✕</a></span>`).join(' ')}
+  <select onchange="addEvitar(this.value)" style="width:100%;margin-top:6px;padding:9px;border-radius:10px"><option value="">${t('mAlerOtro')}</option>${opts}</select>
+  <p class="muted" style="font-size:12px;margin:6px 0 0">${t('mAlerNota')}</p>${sel.some(a => ['mariscos', 'sesamo', 'mostaza', 'apio', 'sulfitos'].includes(a)) ? `<p class="muted" style="font-size:12px;margin:4px 0 0">${t('mAlerSin')}</p>` : ''}</div>`;
+}
+const togAlerg = id => { const a = MCFG.alerg || []; MCFG.alerg = a.includes(id) ? a.filter(x => x != id) : a.concat(id); MCFG.alergOk = true; guardarM(); pintarMenu(); };
+const alergNada = () => { MCFG.alerg = []; MCFG.evitar = []; MCFG.alergOk = true; guardarM(); pintarMenu(); };
+const addEvitar = k => { if (!k || !ING[k]) return; MCFG.evitar = (MCFG.evitar || []).concat(k); MCFG.alergOk = true; guardarM(); pintarMenu(); };
+const quitarEvitar = k => { MCFG.evitar = (MCFG.evitar || []).filter(x => x != k); guardarM(); pintarMenu(); };
 
 function barra(k, val, obj) {
   const p = Math.round(val / obj[k] * 100), col = p >= 80 ? '#059669' : p >= 50 ? '#d97706' : '#dc2626';
   return `<div style="margin:5px 0"><div class="row" style="font-size:12px"><span>${t('nk')[k]}</span><span class="muted">${Math.round(val * 10) / 10} / ${obj[k]} ${UNI[k]}</span></div><div class="bar"><i style="width:${Math.min(100, p)}%;background:${col}"></i></div></div>`;
 }
 function htmlSemana(disp, obj) {
-  const dias = armarSemana(); window._semana = dias;
-  const tot = Object.fromEntries(NUT.map(k => [k, 0])); dias.forEach(d => { const x = totalDia(d); NUT.forEach(k => { tot[k] += x[k] / 7; }); });
+  const mes = MCFG.plazo == 'mes', dias = armarSemana(mes ? 30 : 7).filter(d => d.length); window._semana = dias;
+  if (!dias.length) return `<div class="card muted">${t('mSinPlatos')}</div>`;
+  const tot = Object.fromEntries(NUT.map(k => [k, 0])); dias.forEach(d => { const x = totalDia(d); NUT.forEach(k => { tot[k] += x[k] / dias.length; }); });
   const items = {}; dias.flat().forEach(r => r.ing.forEach(([k, g]) => { items[k] = (items[k] || 0) + g; }));
   const faltan = Object.keys(items).filter(k => !ING[k].basico && !disp.has(k));
   const sup = faltan.filter(k => !ING[k].fresco), verd = faltan.filter(k => ING[k].fresco);
   let costo = 0, completo = true;
   Object.keys(items).forEach(k => { if (ING[k].basico || disp.has(k)) return; const c = compra(k, items[k] * MCFG.pers); if (c == null) completo = false; else costo += c.costo; });
   let h = `<button class="btn sec" style="margin:6px 0 10px" onclick="setM('seed',MCFG.seed+1)">${t('mOtro')}</button>
-  <div class="card"><b>${t('mSemT')}</b>${['prot', 'ca', 'fe', 'fibra', 'vc', 'b12', 'vd'].map(k => barra(k, tot[k], obj)).join('')}<div class="muted" style="margin-top:6px">${Math.round(tot.kcal)} / ${obj.kcal} kcal</div></div>
-  <div class="card"><b>${t('mCostoSem')}</b><div style="font-size:22px;margin:4px 0">${completo ? '≈' : '≥'} ${peso(costo)}</div><div class="muted" style="font-size:12px">${t('mPers')}: ${MCFG.pers}. ${t('mCostoNota', fechaFrescos())}</div></div>`;
-  h += dias.map((d, i) => { const x = totalDia(d); return `<div class="card"><b>${t('mDias')[i]}</b>
+  ${MCFG.perfil == 'vegano' ? `<div class="card" style="background:#fef3c7;color:#78350f">${t('mVeganB12')}</div>` : ''}<div class="card"><b>${t('mSemT')}</b>${['prot', 'ca', 'fe', 'fibra', 'vc', 'b12', 'vd'].map(k => barra(k, tot[k], obj)).join('')}<div class="muted" style="margin-top:6px">${Math.round(tot.kcal)} / ${obj.kcal} kcal</div></div>
+  <div class="card"><b>${t(mes ? 'mCostoMes' : 'mCostoSem')}</b><div style="font-size:22px;margin:4px 0">${completo ? '≈' : '≥'} ${peso(costo)}</div><div class="muted" style="font-size:12px">${t('mPers')}: ${MCFG.pers}. ${t('mCostoNota', fechaFrescos())}${mes ? ' ' + t('mMesNota') : ''}</div></div>`;
+  const diaHtml = (d, i) => { const x = totalDia(d); return `<div class="card"><b>${t('mDias')[i % 7]}</b>
     ${d.map((r, j) => `<div class="row" style="margin-top:8px;cursor:pointer" onclick="verReceta('${r.id}')"><div><div class="muted" style="font-size:12px">${[t('mDes'), t('mAlm'), t('mCena')][j]}</div><div>${RN(r)}</div></div><span class="muted">${Math.round(nutR(r).kcal)} kcal ›</span></div>`).join('')}
-    <div style="margin-top:8px;font-size:12px" class="muted">${Math.round(x.kcal)} kcal · ${Math.round(x.prot)} g ${t('nk').prot.toLowerCase()} · ${Math.round(x.ca)} mg ${t('nk').ca.toLowerCase()}</div></div>`; }).join('');
+    <div style="margin-top:8px;font-size:12px" class="muted">${Math.round(x.kcal)} kcal · ${Math.round(x.prot)} g ${t('nk').prot.toLowerCase()} · ${Math.round(x.ca)} mg ${t('nk').ca.toLowerCase()}</div></div>`; };
+  if (!mes) h += dias.map(diaHtml).join('');
+  else for (let w = 0; w * 7 < dias.length; w++) h += `<details class="card" ${w == 0 ? 'open' : ''}><summary><b>${t('mSemN', w + 1)}</b></summary>${dias.slice(w * 7, w * 7 + 7).map((d, j) => diaHtml(d, j)).join('')}</details>`;
   h += `<div class="card"><b>${t('mCompra')}</b>
     ${Object.keys(items).filter(k => !ING[k].basico).map(k => `<div class="row" style="margin-top:6px;font-size:14px"><span>${IN(k)}${disp.has(k) ? ` <span class="tag g">✓ ${t('mEnLista')}</span>` : ING[k].fresco ? ` <span class="tag">${lugar(k)}</span>` : ''}</span><b>${qty(k, items[k])}</b></div>`).join('')}
     <p class="muted" style="font-size:12px">${t('mCompraBas')}</p>

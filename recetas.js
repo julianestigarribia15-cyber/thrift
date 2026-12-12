@@ -7,7 +7,7 @@ const ING = {
   fideos: { n: 'Fideos / pastas secas', re: /\b(fideos?|tallarines?|spaghetti|espagueti|mostachol(es)?|tirabuzon(es)?|penne|moni?ngos?|coditos?|rigatoni|fusilli|lazo|nidos?)\b/, v: [350, 12, 72, 1.5, 3, 20, 1.3, 0, 0, 0] },
   polenta: { n: 'Polenta', re: /polenta|harina de maiz/, v: [360, 8, 77, 1.5, 3, 6, 2, 0, 0, 0] },
   pan: { n: 'Pan / tostadas', re: /\bpan\b|\btostadas?\b|pan lactal|pan rallado/, v: [265, 9, 49, 3.2, 2.7, 150, 3, 0, 0, 0] },
-  avena: { n: 'Avena', re: /\bavena\b/, v: [379, 13, 67, 6.5, 10, 52, 4.3, 0, 0, 0] },
+  avena: { n: 'Avena', re: /\bavena\b/, ex: /\b(leche|bebida)\b/, v: [379, 13, 67, 6.5, 10, 52, 4.3, 0, 0, 0] },
   lentejas: { n: 'Lentejas', re: /lenteja/, v: [352, 25, 60, 1, 11, 56, 6.5, 0, 0, 1.5] },
   garbanzos: { n: 'Garbanzos', re: /garbanzo/, v: [364, 19, 61, 6, 17, 105, 6, 0, 0, 4] },
   porotos: { n: 'Porotos', re: /poroto|frijol/, v: [337, 22, 61, 1.2, 15, 140, 5, 0, 0, 4] },
