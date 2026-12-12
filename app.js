@@ -237,7 +237,7 @@ function verTienda(si) {
   <b>${t('masBarata')}</b>${items.map(card).join('') || `<p class="muted">${t('ninguno')}</p>`}</div>`;
   abrir();
 }
-const abrir = () => $('#detalle').classList.add('on'); $('#detalle').onclick = () => $('#detalle').classList.remove('on');
+const abrir = () => { const d = $('#detalle'), p = d.querySelector('.panel'); if (p && !p.querySelector('.xcerrar')) p.insertAdjacentHTML('afterbegin', `<button class="xcerrar" aria-label="${lang == 'en' ? 'Close' : 'Cerrar'}" onclick="event.stopPropagation();$('#detalle').onclick()">✕</button>`); d.classList.add('on'); }; $('#detalle').onclick = () => $('#detalle').classList.remove('on');
 function ir(si) { const s = S[si]; window.open(`https://www.google.com/maps/dir/?api=1&destination=${s[4]},${s[5]}`, '_blank'); }
 
 // ============ LISTA ============

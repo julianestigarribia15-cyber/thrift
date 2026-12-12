@@ -11,7 +11,7 @@ Object.assign(D.es, {
   mOtro: '🔄 Otro menú', mDes: 'Desayuno', mAlm: 'Almuerzo', mCena: 'Cena', mDias: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
   mSemT: 'Promedio diario de la semana', mObj: 'objetivo', mCompra: 'Para cocinar todo el menú necesitás', mCompraBas: 'Básicos de casa: aceite, cebolla, ajo y sal.', mVerd: 'verdulería', mEnLista: 'ya en tu lista', mAgregarTodo: 'Agregar a mi lista todo lo que se compra en el súper',
   mCarn: 'carnicería', mEco: 'Priorizar los platos más baratos', mOrdL: 'Mejor para mi lista', mOrdP: 'Más baratos primero', mOrd: 'Ordenar',
-  mPP: (v, ok, n) => `${ok ? '≈' : 'desde'} ${v} el plato${n > 1 ? ` (${n} personas)` : ''}`, mCompraPlato: 'Qué tenés que comprar y cuánto sale', mPorPers: 'por persona', mCostoSem: 'Costo estimado de la compra para la semana', mCostoNota: f => `Estimación con el producto más barato de tu zona (SEPA). Frutas y verduras: precio mayorista de referencia del Mercado Central${f ? ' del ' + f : ''}; en la verdulería suelen costar más. No incluye aceite, cebolla, ajo ni condimentos.`, mTotalR: 'Costo aprox. del plato',
+  mPP: (v, ok, n) => `${ok ? '≈' : 'desde'} ${v} de compras${n > 1 ? ` (${n} personas)` : ''}`, mCompraPlato: 'Qué tenés que comprar y cuánto sale', mPaqNota: 'Precio del paquete entero: en el súper no se vende la porción justa. Lo que sobra te sirve para otros platos.', mPorPers: 'por persona', mCostoSem: 'Costo estimado de la compra para la semana', mCostoNota: f => `Estimación con paquetes enteros del producto más barato de tu zona (SEPA). Frutas y verduras: precio mayorista de referencia del Mercado Central${f ? ' del ' + f : ''}; en la verdulería suelen costar más. No incluye aceite, cebolla, ajo ni condimentos.`, mTotalR: 'Total a comprar',
   mAviso: 'Información orientativa con valores aproximados. No reemplaza la consulta con un médico o nutricionista, sobre todo si tenés diabetes, hipertensión, enfermedad renal, alergias o tomás medicación.',
   mTipsT: '💡 Tips para adultos mayores',
   nk: { kcal: 'Calorías', prot: 'Proteínas', carb: 'Carbohidratos', grasa: 'Grasas', fibra: 'Fibra', ca: 'Calcio', fe: 'Hierro', vd: 'Vitamina D', b12: 'Vitamina B12', vc: 'Vitamina C' }
@@ -27,7 +27,7 @@ Object.assign(D.en, {
   mOtro: '🔄 Another menu', mDes: 'Breakfast', mAlm: 'Lunch', mCena: 'Dinner', mDias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   mSemT: 'Daily average this week', mObj: 'target', mCompra: 'To cook the whole menu you need', mCompraBas: 'Pantry basics: oil, onion, garlic and salt.', mVerd: 'greengrocer', mEnLista: 'already on your list', mAgregarTodo: 'Add everything sold at the supermarket to my list',
   mCarn: 'butcher', mEco: 'Prefer the cheapest meals', mOrdL: 'Best for my list', mOrdP: 'Cheapest first', mOrd: 'Sort',
-  mPP: (v, ok, n) => `${ok ? '≈' : 'from'} ${v} for the dish${n > 1 ? ` (${n} people)` : ''}`, mCompraPlato: 'What to buy and what it costs', mPorPers: 'per person', mCostoSem: 'Estimated shopping cost for the week', mCostoNota: f => `Estimate using the cheapest product in your area (SEPA). Fruit and vegetables: wholesale reference price from Mercado Central${f ? ' as of ' + f : ''}; at the greengrocer they usually cost more. Excludes oil, onion, garlic and seasonings.`, mTotalR: 'Approx. cost of the dish',
+  mPP: (v, ok, n) => `${ok ? '≈' : 'from'} ${v} of groceries${n > 1 ? ` (${n} people)` : ''}`, mCompraPlato: 'What to buy and what it costs', mPaqNota: 'Price of the whole package: supermarkets do not sell the exact portion. Leftovers work for other dishes.', mPorPers: 'per person', mCostoSem: 'Estimated shopping cost for the week', mCostoNota: f => `Estimate using whole packages of the cheapest product in your area (SEPA). Fruit and vegetables: wholesale reference price from Mercado Central${f ? ' as of ' + f : ''}; at the greengrocer they usually cost more. Excludes oil, onion, garlic and seasonings.`, mTotalR: 'Total to buy',
   mAviso: 'Approximate, informational values. It does not replace advice from a doctor or nutritionist, especially with diabetes, hypertension, kidney disease, allergies or medication.',
   mTipsT: '💡 Tips for older adults',
   nk: { kcal: 'Calories', prot: 'Protein', carb: 'Carbs', grasa: 'Fat', fibra: 'Fiber', ca: 'Calcium', fe: 'Iron', vd: 'Vitamin D', b12: 'Vitamin B12', vc: 'Vitamin C' }
@@ -90,9 +90,31 @@ function precioG(k) { // $ por gramo (o ml) del ingrediente, o null si no hay da
   }
   return (_pg[key] = r);
 }
-function costoPP(r) { // costo por persona de los ingredientes que no son básicos de casa; {v, completo}
+function compra(k, g) { // lo que realmente hay que comprar para g gramos: paquetes enteros ({costo, n, tam, suelto}) o null si no hay dato
+  const x = ING[k]; if (x.basico) return null;
+  if (x.mc && FRESCOS && FRESCOS.kg && FRESCOS.kg[x.mc]) return { costo: FRESCOS.kg[x.mc] / 1000 * g, suelto: true };
+  if (x.fresco || !x.re) return null;
+  const key = k + '|' + ofertasCache.length + '|' + Math.round(g); _cp = _cp || {}; if (key in _cp) return _cp[key];
+  let best = null;
+  for (const o of ofertasCache) {
+    if (claveDe(o.pi) != k) continue;
+    const b = P[o.pi][6]; let tam = null;
+    if (b && b[1] && b[0] != 'u') tam = b[1] * 1000; else if (b && b[1] && x.pz) tam = b[1] * x.pz.g;
+    if (!tam) continue;
+    const n = Math.max(1, Math.ceil(g / tam - 1e-9)), costo = n * o.best.precio;
+    if (!best || costo < best.costo || (costo == best.costo && tam < best.tam)) best = { costo, n, tam, unidad: b[0] == 'u' ? 'u' : (b[0] == 'l' ? 'ml' : 'g') };
+  }
+  return (_cp[key] = best);
+}
+let _cp = null;
+function txtPaq(c) { // "1 × 500 g" / "1 × 1 l" / "por peso"
+  if (c.suelto) return EN() ? 'sold by weight' : 'se compra por peso';
+  const t_ = c.tam >= 1000 ? (Math.round(c.tam / 100) / 10) + (c.unidad == 'ml' ? ' l' : ' kg') : Math.round(c.tam) + (c.unidad == 'ml' ? ' ml' : ' g');
+  return `${c.n} × ${t_}`;
+}
+function costoPP(r, n = MCFG.pers) { // total a comprar para n personas (paquetes enteros) de los ingredientes que no son básicos de casa; {v, ok}
   let v = 0, ok = true;
-  r.ing.forEach(([k, g]) => { if (ING[k].basico) return; const p = precioG(k); if (p == null) ok = false; else v += p * g; });
+  r.ing.forEach(([k, g]) => { if (ING[k].basico) return; const c = compra(k, g * n); if (c == null) ok = false; else v += c.costo; });
   return { v, ok };
 }
 const guardarM = () => SV('th_menu', MCFG);
@@ -183,7 +205,7 @@ function cardReceta(r, disp) {
   const cb = cobertura(r, disp), n = nutR(r), c = costoPP(r);
   return `<div class="card" style="cursor:pointer" onclick="verReceta('${r.id}')"><div class="row"><b>${RN(r)}</b><span class="muted">${t('mMin', r.min)}</span></div>
   <div class="muted" style="margin:4px 0">${Math.round(n.kcal)} kcal · ${Math.round(n.prot)} g ${t('nk').prot.toLowerCase()} · ${Math.round(n.ca)} mg ${t('nk').ca.toLowerCase()}</div>
-  <div>${cb.falta.length ? `<span class="tag">${t('mFalta')}: ${nombresIng(cb.falta)}</span>` : `<span class="tag g">✅ ${t('mYaPodes')}</span>`} ${cb.ok.length ? `<span class="tag g">${t('mUsas', cb.ok.length)}</span>` : ''} ${tagsHtml(r)} ${c.v > 0 ? `<span class="tag">💲 ${t('mPP', peso(c.v * MCFG.pers), c.ok, MCFG.pers)}</span>` : ''}</div></div>`;
+  <div>${cb.falta.length ? `<span class="tag">${t('mFalta')}: ${nombresIng(cb.falta)}</span>` : `<span class="tag g">✅ ${t('mYaPodes')}</span>`} ${cb.ok.length ? `<span class="tag g">${t('mUsas', cb.ok.length)}</span>` : ''} ${tagsHtml(r)} ${c.v > 0 ? `<span class="tag">💲 ${t('mPP', peso(c.v), c.ok, MCFG.pers)}</span>` : ''}</div></div>`;
 }
 function chipsM(opts, actual, fn) { return `<div class="chips scroll" style="margin:6px 0">${opts.map(([k, tx]) => `<button class="chip ${actual == k ? 'on' : ''}" onclick="${fn}('${k}')">${tx}</button>`).join('')}</div>`; }
 function setM(k, v) { MCFG[k] = v; guardarM(); pintarMenu(); }
@@ -223,7 +245,7 @@ function htmlSemana(disp, obj) {
   const faltan = Object.keys(items).filter(k => !ING[k].basico && !disp.has(k));
   const sup = faltan.filter(k => !ING[k].fresco), verd = faltan.filter(k => ING[k].fresco);
   let costo = 0, completo = true;
-  Object.keys(items).forEach(k => { if (ING[k].basico || disp.has(k)) return; const p = precioG(k); if (p == null) completo = false; else costo += p * items[k] * MCFG.pers; });
+  Object.keys(items).forEach(k => { if (ING[k].basico || disp.has(k)) return; const c = compra(k, items[k] * MCFG.pers); if (c == null) completo = false; else costo += c.costo; });
   let h = `<button class="btn sec" style="margin:6px 0 10px" onclick="setM('seed',MCFG.seed+1)">${t('mOtro')}</button>
   <div class="card"><b>${t('mSemT')}</b>${['prot', 'ca', 'fe', 'fibra', 'vc', 'b12', 'vd'].map(k => barra(k, tot[k], obj)).join('')}<div class="muted" style="margin-top:6px">${Math.round(tot.kcal)} / ${obj.kcal} kcal</div></div>
   <div class="card"><b>${t('mCostoSem')}</b><div style="font-size:22px;margin:4px 0">${completo ? '≈' : '≥'} ${peso(costo)}</div><div class="muted" style="font-size:12px">${t('mPers')}: ${MCFG.pers}. ${t('mCostoNota', fechaFrescos())}</div></div>`;
@@ -241,8 +263,8 @@ function htmlSemana(disp, obj) {
 function verReceta(id) {
   const r = RECETAS.find(x => x.id == id), disp = disponibles(), cb = cobertura(r, disp), n = nutR(r), obj = objetivo();
   $('#detalle').innerHTML = `<div class="panel" onclick="event.stopPropagation()"><h2 style="margin-top:0">${RN(r)}</h2><div class="muted">${t('mMin', r.min)} · ${t('mPers')}: ${MCFG.pers}</div><div style="margin:8px 0">${tagsHtml(r)}</div>
-  <b>${t('mCompraPlato')}</b>${r.ing.map(([k, g]) => `<div class="row" style="margin-top:6px;font-size:14px"><span>${disp.has(k) ? '✅' : ING[k].basico ? '🏠' : ING[k].fresco ? '🥬' : '🛒'} ${IN(k)}</span><b>${qty(k, g)}${(p => p != null ? ` <span class="muted" style="font-weight:400">· ${peso(p * g * MCFG.pers)}</span>` : '')(precioG(k))}</b></div>`).join('')}
-  ${(c => c.v > 0 ? `<div class="row" style="margin-top:8px"><b>${t('mTotalR')} (${MCFG.pers})</b><b>${c.ok ? '≈' : '≥'} ${peso(c.v * MCFG.pers)}</b></div><div class="muted" style="font-size:13px">${c.ok ? '≈' : '≥'} ${peso(c.v)} ${t('mPorPers')}</div><div class="muted" style="font-size:12px">${t('mCostoNota', fechaFrescos())}</div>` : '')(costoPP(r))}
+  <b>${t('mCompraPlato')}</b>${r.ing.map(([k, g]) => `<div class="row" style="margin-top:6px;font-size:14px"><span>${disp.has(k) ? '✅' : ING[k].basico ? '🏠' : ING[k].fresco ? '🥬' : '🛒'} ${IN(k)}</span><b>${qty(k, g)}${(c => c ? ` <span class="muted" style="font-weight:400">· ${txtPaq(c)} · ${peso(c.costo)}</span>` : '')(compra(k, g * MCFG.pers))}</b></div>`).join('')}
+  ${(c => c.v > 0 ? `<div class="row" style="margin-top:8px"><b>${t('mTotalR')} (${MCFG.pers})</b><b>${c.ok ? '≈' : '≥'} ${peso(c.v)}</b></div><div class="muted" style="font-size:13px">${t('mPaqNota')}</div><div class="muted" style="font-size:12px">${t('mCostoNota', fechaFrescos())}</div>` : '')(costoPP(r))}
   <h3 style="margin:16px 0 6px">${t('mPasos')}</h3>${RP(r).map((p, i) => `<p style="margin:6px 0"><b>${i + 1}.</b> ${p}</p>`).join('')}
   ${RT(r) ? `<div class="card" style="margin-top:12px"><b>${t('mTip')}</b><p style="margin:4px 0 0">${RT(r)}</p></div>` : ''}
   <h3 style="margin:16px 0 6px">${t('mNut')}</h3><div class="card">${['kcal', 'prot', 'carb', 'grasa', 'fibra', 'ca', 'fe', 'vd', 'b12', 'vc'].map(k => `<div class="row" style="margin:3px 0;font-size:14px"><span>${t('nk')[k]}</span><span><b>${k == 'kcal' ? Math.round(n[k]) : Math.round(n[k] * 10) / 10} ${UNI[k]}</b>${obj[k] ? ` <span class="muted">(${Math.round(n[k] / obj[k] * 100)}%)</span>` : ''}</span></div>`).join('')}</div>

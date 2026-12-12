@@ -52,6 +52,7 @@ input[type=number]{width:100%;padding:13px;border:1px solid var(--line);border-r
 html[data-modo=oscuro] .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
 .sheet{background:var(--card);border-radius:var(--r);padding:12px 14px;margin-top:10px;font-size:14px;min-height:56px}
 .modal{position:fixed;inset:0;background:#0008;z-index:50;display:none;align-items:flex-end;justify-content:center}.modal.on{display:flex}
+.xcerrar{position:sticky;top:0;float:right;z-index:3;width:38px;height:38px;margin:-4px -2px 0 8px;border:0;border-radius:50%;background:var(--card);color:var(--tx);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .panel{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 14px calc(24px + env(safe-area-inset-bottom));animation:up .28s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .offer{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-top:8px}.offer .logo{margin:0}

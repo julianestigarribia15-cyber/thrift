@@ -1,6 +1,6 @@
 /*! © 2026 Julián Estigarribia · Thrift · Todos los derechos reservados. Prohibida su copia, reproducción o distribución sin autorización escrita. */
 // Service worker de Thrift: la app abre y funciona sin internet con los últimos datos vistos.
-const V = 'thrift-v8';
+const V = 'thrift-v9';
 const SHELL = ['./', 'index.html', 'app.js', 'extras.js', 'trad.js', 'recetas.js', 'recetas2.js', 'recetas3.js', 'recetas4.js', 'recetas_en.js', 'menu.js', 'privacidad.html', 'terminos.html', 'i18n.js', 'firebase-config.js', 'style.css', 'logo.svg', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const MAX_MAPA = 500;
