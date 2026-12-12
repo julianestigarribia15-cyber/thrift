@@ -298,11 +298,12 @@ function htmlAlerg() {
   const sel = MCFG.alerg || [], ev = MCFG.evitar || [];
   const chips = ALERG.map(([id, es, en]) => `<button class="chip ${sel.includes(id) ? 'on' : ''}" style="${sel.includes(id) ? 'background:#dc2626;border-color:#dc2626;color:#fff;text-decoration:line-through' : ''}" onclick="togAlerg('${id}')">${sel.includes(id) ? '🚫 ' : ''}${EN() ? en : es}</button>`).join('');
   const opts = Object.keys(ING).filter(k => !ev.includes(k)).map(k => `<option value="${k}">${IN(k)}</option>`).join('');
-  return `<div style="margin-top:10px"><div class="muted">${t('mAlerT')}</div>
+  const resumen = sel.length || ev.length ? ' — 🚫 ' + sel.map(a => { const x = ALERG.find(y => y[0] == a); return (EN() ? x[2] : x[1]).split(' (')[0]; }).concat(ev.map(IN)).join(', ') : (MCFG.alergOk ? ' — ✅' : '');
+  return `<details style="margin-top:10px" ${MCFG.alergAb || !MCFG.alergOk ? 'open' : ''} ontoggle="MCFG.alergAb=this.open"><summary class="muted" style="cursor:pointer;padding:4px 0"><b>${t('mAlerT')}</b>${resumen}</summary>
   <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><button class="chip ${!sel.length && !ev.length && MCFG.alergOk ? 'on' : ''}" onclick="alergNada()">${t('mAlerNada')}</button>${chips}</div>
   ${ev.map(k => `<span class="tag" style="background:#fee2e2;color:#991b1b;text-decoration:line-through">${IN(k)} <a href="#" onclick="quitarEvitar('${k}');return false" style="text-decoration:none" aria-label="${t('mQuitar')}">✕</a></span>`).join(' ')}
   <select onchange="addEvitar(this.value)" style="width:100%;margin-top:6px;padding:9px;border-radius:10px"><option value="">${t('mAlerOtro')}</option>${opts}</select>
-  <p class="muted" style="font-size:12px;margin:6px 0 0">${t('mAlerNota')}</p>${sel.some(a => ['mariscos', 'sesamo', 'mostaza', 'apio', 'sulfitos'].includes(a)) ? `<p class="muted" style="font-size:12px;margin:4px 0 0">${t('mAlerSin')}</p>` : ''}</div>`;
+  <p class="muted" style="font-size:12px;margin:6px 0 0">${t('mAlerNota')}</p>${sel.some(a => ['mariscos', 'sesamo', 'mostaza', 'apio', 'sulfitos'].includes(a)) ? `<p class="muted" style="font-size:12px;margin:4px 0 0">${t('mAlerSin')}</p>` : ''}</details>`;
 }
 const togAlerg = id => { const a = MCFG.alerg || []; MCFG.alerg = a.includes(id) ? a.filter(x => x != id) : a.concat(id); MCFG.alergOk = true; guardarM(); pintarMenu(); };
 const alergNada = () => { MCFG.alerg = []; MCFG.evitar = []; MCFG.alergOk = true; guardarM(); pintarMenu(); };
@@ -314,7 +315,7 @@ function barra(k, val, obj) {
   return `<div style="margin:5px 0"><div class="row" style="font-size:12px"><span>${t('nk')[k]}</span><span class="muted">${Math.round(val * 10) / 10} / ${obj[k]} ${UNI[k]}</span></div><div class="bar"><i style="width:${Math.min(100, p)}%;background:${col}"></i></div></div>`;
 }
 function htmlSemana(disp, obj) {
-  const mes = MCFG.plazo == 'mes', dias = armarSemana(mes ? 30 : 7).filter(d => d.length); window._semana = dias;
+  const mes = MCFG.plazo == 'mes', dias0 = armarSemana(mes ? 30 : 7), dias = dias0.filter(d => d.length); window._semana = dias;
   if (!dias.length) return `<div class="card muted">${t('mSinPlatos')}</div>`;
   const tot = Object.fromEntries(NUT.map(k => [k, 0])); dias.forEach(d => { const x = totalDia(d); NUT.forEach(k => { tot[k] += x[k] / dias.length; }); });
   const items = {}; dias.flat().forEach(r => r.ing.forEach(([k, g]) => { items[k] = (items[k] || 0) + g; }));
@@ -322,7 +323,7 @@ function htmlSemana(disp, obj) {
   const sup = faltan.filter(k => !ING[k].fresco), verd = faltan.filter(k => ING[k].fresco);
   let costo = 0, completo = true;
   Object.keys(items).forEach(k => { if (ING[k].basico || disp.has(k)) return; const c = compra(k, items[k] * MCFG.pers); if (c == null) completo = false; else costo += c.costo; });
-  let h = `<button class="btn sec" style="margin:6px 0 10px" onclick="setM('seed',MCFG.seed+1)">${t('mOtro')}</button>
+  let h = `${dias0.some(d => d.length < 3) ? `<div class="card" style="background:#fee2e2;color:#7f1d1d">${t('mSinPlatos')}</div>` : ''}<button class="btn sec" style="margin:6px 0 10px" onclick="setM('seed',MCFG.seed+1)">${t('mOtro')}</button>
   ${MCFG.perfil == 'vegano' ? `<div class="card" style="background:#fef3c7;color:#78350f">${t('mVeganB12')}</div>` : ''}<div class="card"><b>${t('mSemT')}</b>${['prot', 'ca', 'fe', 'fibra', 'vc', 'b12', 'vd'].map(k => barra(k, tot[k], obj)).join('')}<div class="muted" style="margin-top:6px">${Math.round(tot.kcal)} / ${obj.kcal} kcal</div></div>
   <div class="card"><b>${t(mes ? 'mCostoMes' : 'mCostoSem')}</b><div style="font-size:22px;margin:4px 0">${completo ? '≈' : '≥'} ${peso(costo)}</div><div class="muted" style="font-size:12px">${t('mPers')}: ${MCFG.pers}. ${t('mCostoNota', fechaFrescos())}${mes ? ' ' + t('mMesNota') : ''}</div></div>`;
   const diaHtml = (d, i) => { const x = totalDia(d); return `<div class="card"><b>${t('mDias')[i % 7]}</b>
