@@ -150,9 +150,12 @@ const aceptaPerfil = r => MCFG.perfil != 'veg' || r.tag.includes('veg');
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const proteinaPrincipal = r => ['pollo', 'carne', 'cerdo', 'atun', 'sardinas', 'huevo'].find(k => r.ing.some(x => x[0] == k)) || 'veg';
 
+// Origen del plato: 'ar' = criollo/argentino, 'int' = internacional. Los platos nuevos traen el tag; los viejos se reconocen por el nombre.
+const AR_RE = /empanada|milanesa|locro|puchero|carbonada|choripán|gramajo|guiso|tuco|ñoquis|canelones|pastel de (papa|choclo)|humita|pascualina|tarta|bondiola|bife|asado|polenta|carrero|hígado|ensalada rusa|albóndigas|zapallitos rellenos|fideos con (manteca|crema|salsa fileto)/i;
+const esAr = r => r.tag.includes('ar') || (!r.tag.includes('int') && AR_RE.test(r.n));
 function armarSemana() {
   const rnd = mulberry(MCFG.seed * 7919 + 13), disp = disponibles(), obj = objetivo(), usados = {}, dias = [];
-  let prev = null;
+  let prev = null, nAr = 0, nInt = 0; const prc = {};
   const mediana = {};
   if (MCFG.eco) ['d', 'p'].forEach(tp => { const v = RECETAS.filter(r => r.t == tp).map(r => costoPP(r).v).filter(x => x > 0).sort((a, b) => a - b); mediana[tp] = v.length ? v[v.length >> 1] : 1; });
   const elegir = (tipo, dia) => {
@@ -165,6 +168,11 @@ function armarSemana() {
       if (MCFG.perfil == 'mayor') { if (r.tag.includes('blando')) s += 0.9; if (n.prot >= 28) s += 0.4; if (n.ca >= 150) s += 0.3; }
       if (MCFG.eco) { const c = costoPP(r); if (c.v > 0) s += (mediana[tipo] - c.v) / mediana[tipo] * 2; }
       if (usados[r.id]) s -= 2.2;
+      if (tipo == 'p') { // variedad: criollo primero, algo internacional, y no abusar de un mismo ingrediente principal (ej. huevo)
+        const pr = proteinaPrincipal(r);
+        if (esAr(r)) s += nAr >= 9 ? 0.1 : 0.8; else if (r.tag.includes('int')) s += nInt >= 3 ? -0.6 : 0.45;
+        s -= 0.6 * (prc[pr] || 0); if (pr == 'huevo' && (prc.huevo || 0) >= 1) s -= 1;
+      }
       if (tipo == 'p' && prev && proteinaPrincipal(r) == prev) s -= 0.9;
       if (tipo == 'p' && prot + n.prot < obj.prot * 0.85) s += Math.min(0.8, n.prot / 50);
       return { r, s };
@@ -173,7 +181,7 @@ function armarSemana() {
   };
   for (let d = 0; d < 7; d++) {
     const dia = []; prev = null;
-    for (const tipo of ['d', 'p', 'p']) { const r = elegir(tipo, dia); usados[r.id] = (usados[r.id] || 0) + 1; if (tipo == 'p') prev = proteinaPrincipal(r); dia.push(r); }
+    for (const tipo of ['d', 'p', 'p']) { const r = elegir(tipo, dia); usados[r.id] = (usados[r.id] || 0) + 1; if (tipo == 'p') { prev = proteinaPrincipal(r); prc[prev] = (prc[prev] || 0) + 1; if (esAr(r)) nAr++; else if (r.tag.includes('int')) nInt++; } dia.push(r); }
     dias.push(dia);
   }
   return dias;
