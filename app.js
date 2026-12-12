@@ -118,7 +118,7 @@ async function cargar() {
   quitarSplash();
 }
 const T0 = Date.now();
-function quitarSplash() { setTimeout(() => $('#splash').classList.add('out'), Math.max(0, 1900 - (Date.now() - T0))); }
+function quitarSplash() { setTimeout(() => $('#splash').classList.add('out'), Math.max(0, 2700 - (Date.now() - T0))); }
 const rubroOk = s => rubroSel == 'todos' || (RUBRO_DE[rubroSel] || []).includes(s[8]);
 function calcNear() {
   near = [];
