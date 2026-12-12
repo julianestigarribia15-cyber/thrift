@@ -78,6 +78,24 @@ except BaseException as e:
     except BaseException:
         pass
 
+# fotos de productos (bases abiertas, incremental). Si falla o se acaba el tiempo, igual se publica todo lo demás.
+try:
+    import fotos_nube
+    pj = site + '/data/products.json'
+    filas = json.load(open(pj, encoding='utf-8'))
+    previo = None
+    try:
+        previo = json.load(get(base_url.rstrip('/') + '/data/fotos.json', tries=1)) if base_url else None
+        print('Fotos previas:', len(previo))
+    except BaseException:
+        print('Sin fotos previas en la nube')
+    fotos, est = fotos_nube.completar(filas, previo, presupuesto_seg=4200)
+    json.dump(filas, open(pj, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(fotos, open(site + '/data/fotos.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('Fotos:', est)
+except BaseException as e:
+    print('Fotos no disponibles hoy:', e)
+
 # Páginas necesita un index (evita 404 en la raíz)
 open(site + '/index.html', 'w').write('Thrift data ' + fecha)
 shutil.rmtree(out, ignore_errors=True)
