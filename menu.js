@@ -11,7 +11,7 @@ Object.assign(D.es, {
   mOtro: '🔄 Otro menú', mDes: 'Desayuno', mAlm: 'Almuerzo', mCena: 'Cena', mDias: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
   mSemT: 'Promedio diario de la semana', mObj: 'objetivo', mCompra: 'Para cocinar todo el menú necesitás', mCompraBas: 'Básicos de casa: aceite, cebolla, ajo y sal.', mVerd: 'verdulería', mEnLista: 'ya en tu lista', mAgregarTodo: 'Agregar a mi lista todo lo que se compra en el súper',
   mCarn: 'carnicería', mEco: 'Priorizar los platos más baratos', mOrdL: 'Mejor para mi lista', mOrdP: 'Más baratos primero', mOrd: 'Ordenar',
-  mPP: (v, ok, n) => `${ok ? '≈' : 'desde'} ${v} el plato${n > 1 ? ` (${n} personas)` : ''}`, mCompraPlato: 'Qué tenés que comprar y cuánto sale', mPorPers: 'por persona', mCostoSem: 'Costo estimado de la compra para la semana', mCostoNota: 'Estimación con el producto más barato de tu zona (SEPA). Frutas y verduras: precio mayorista de referencia del Mercado Central; en la verdulería suelen costar más. No incluye aceite, cebolla, ajo ni condimentos.', mTotalR: 'Costo aprox. del plato',
+  mPP: (v, ok, n) => `${ok ? '≈' : 'desde'} ${v} el plato${n > 1 ? ` (${n} personas)` : ''}`, mCompraPlato: 'Qué tenés que comprar y cuánto sale', mPorPers: 'por persona', mCostoSem: 'Costo estimado de la compra para la semana', mCostoNota: f => `Estimación con el producto más barato de tu zona (SEPA). Frutas y verduras: precio mayorista de referencia del Mercado Central${f ? ' del ' + f : ''}; en la verdulería suelen costar más. No incluye aceite, cebolla, ajo ni condimentos.`, mTotalR: 'Costo aprox. del plato',
   mAviso: 'Información orientativa con valores aproximados. No reemplaza la consulta con un médico o nutricionista, sobre todo si tenés diabetes, hipertensión, enfermedad renal, alergias o tomás medicación.',
   mTipsT: '💡 Tips para adultos mayores',
   nk: { kcal: 'Calorías', prot: 'Proteínas', carb: 'Carbohidratos', grasa: 'Grasas', fibra: 'Fibra', ca: 'Calcio', fe: 'Hierro', vd: 'Vitamina D', b12: 'Vitamina B12', vc: 'Vitamina C' }
@@ -27,7 +27,7 @@ Object.assign(D.en, {
   mOtro: '🔄 Another menu', mDes: 'Breakfast', mAlm: 'Lunch', mCena: 'Dinner', mDias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   mSemT: 'Daily average this week', mObj: 'target', mCompra: 'To cook the whole menu you need', mCompraBas: 'Pantry basics: oil, onion, garlic and salt.', mVerd: 'greengrocer', mEnLista: 'already on your list', mAgregarTodo: 'Add everything sold at the supermarket to my list',
   mCarn: 'butcher', mEco: 'Prefer the cheapest meals', mOrdL: 'Best for my list', mOrdP: 'Cheapest first', mOrd: 'Sort',
-  mPP: (v, ok, n) => `${ok ? '≈' : 'from'} ${v} for the dish${n > 1 ? ` (${n} people)` : ''}`, mCompraPlato: 'What to buy and what it costs', mPorPers: 'per person', mCostoSem: 'Estimated shopping cost for the week', mCostoNota: 'Estimate using the cheapest product in your area (SEPA). Fruit and vegetables: wholesale reference price from Mercado Central; at the greengrocer they usually cost more. Excludes oil, onion, garlic and seasonings.', mTotalR: 'Approx. cost of the dish',
+  mPP: (v, ok, n) => `${ok ? '≈' : 'from'} ${v} for the dish${n > 1 ? ` (${n} people)` : ''}`, mCompraPlato: 'What to buy and what it costs', mPorPers: 'per person', mCostoSem: 'Estimated shopping cost for the week', mCostoNota: f => `Estimate using the cheapest product in your area (SEPA). Fruit and vegetables: wholesale reference price from Mercado Central${f ? ' as of ' + f : ''}; at the greengrocer they usually cost more. Excludes oil, onion, garlic and seasonings.`, mTotalR: 'Approx. cost of the dish',
   mAviso: 'Approximate, informational values. It does not replace advice from a doctor or nutritionist, especially with diabetes, hypertension, kidney disease, allergies or medication.',
   mTipsT: '💡 Tips for older adults',
   nk: { kcal: 'Calories', prot: 'Protein', carb: 'Carbs', grasa: 'Fat', fibra: 'Fiber', ca: 'Calcium', fe: 'Iron', vd: 'Vitamin D', b12: 'Vitamin B12', vc: 'Vitamin C' }
@@ -66,6 +66,7 @@ let MCFG = Object.assign({ pers: 1, perfil: 'general', solo: false, eco: false, 
 // Envasados: el producto más barato (por kg/l/unidad) entre las ofertas de tu zona (SEPA).
 // Frutas y verduras: precio mayorista de referencia del Mercado Central (fuente oficial), porque SEPA casi no los trae.
 let FRESCOS = null, _frTry = false;
+const fechaFrescos = () => { const f = FRESCOS && FRESCOS.fecha; return /^\d{4}-\d{2}-\d{2}/.test(f || '') ? f.slice(8, 10) + '/' + f.slice(5, 7) + '/' + f.slice(0, 4) : ''; };
 function cargarFrescos() {
   if (_frTry) return; _frTry = true;
   fetch(DATA + 'frescos.json').then(r => r.ok ? r.json() : null).then(j => { FRESCOS = j; if ($('#v-menu') && $('#v-menu').classList.contains('on')) pintarMenu(); }).catch(() => {});
@@ -225,7 +226,7 @@ function htmlSemana(disp, obj) {
   Object.keys(items).forEach(k => { if (ING[k].basico || disp.has(k)) return; const p = precioG(k); if (p == null) completo = false; else costo += p * items[k] * MCFG.pers; });
   let h = `<button class="btn sec" style="margin:6px 0 10px" onclick="setM('seed',MCFG.seed+1)">${t('mOtro')}</button>
   <div class="card"><b>${t('mSemT')}</b>${['prot', 'ca', 'fe', 'fibra', 'vc', 'b12', 'vd'].map(k => barra(k, tot[k], obj)).join('')}<div class="muted" style="margin-top:6px">${Math.round(tot.kcal)} / ${obj.kcal} kcal</div></div>
-  <div class="card"><b>${t('mCostoSem')}</b><div style="font-size:22px;margin:4px 0">${completo ? '≈' : '≥'} ${peso(costo)}</div><div class="muted" style="font-size:12px">${t('mPers')}: ${MCFG.pers}. ${t('mCostoNota')}</div></div>`;
+  <div class="card"><b>${t('mCostoSem')}</b><div style="font-size:22px;margin:4px 0">${completo ? '≈' : '≥'} ${peso(costo)}</div><div class="muted" style="font-size:12px">${t('mPers')}: ${MCFG.pers}. ${t('mCostoNota', fechaFrescos())}</div></div>`;
   h += dias.map((d, i) => { const x = totalDia(d); return `<div class="card"><b>${t('mDias')[i]}</b>
     ${d.map((r, j) => `<div class="row" style="margin-top:8px;cursor:pointer" onclick="verReceta('${r.id}')"><div><div class="muted" style="font-size:12px">${[t('mDes'), t('mAlm'), t('mCena')][j]}</div><div>${RN(r)}</div></div><span class="muted">${Math.round(nutR(r).kcal)} kcal ›</span></div>`).join('')}
     <div style="margin-top:8px;font-size:12px" class="muted">${Math.round(x.kcal)} kcal · ${Math.round(x.prot)} g ${t('nk').prot.toLowerCase()} · ${Math.round(x.ca)} mg ${t('nk').ca.toLowerCase()}</div></div>`; }).join('');
@@ -241,7 +242,7 @@ function verReceta(id) {
   const r = RECETAS.find(x => x.id == id), disp = disponibles(), cb = cobertura(r, disp), n = nutR(r), obj = objetivo();
   $('#detalle').innerHTML = `<div class="panel" onclick="event.stopPropagation()"><h2 style="margin-top:0">${RN(r)}</h2><div class="muted">${t('mMin', r.min)} · ${t('mPers')}: ${MCFG.pers}</div><div style="margin:8px 0">${tagsHtml(r)}</div>
   <b>${t('mCompraPlato')}</b>${r.ing.map(([k, g]) => `<div class="row" style="margin-top:6px;font-size:14px"><span>${disp.has(k) ? '✅' : ING[k].basico ? '🏠' : ING[k].fresco ? '🥬' : '🛒'} ${IN(k)}</span><b>${qty(k, g)}${(p => p != null ? ` <span class="muted" style="font-weight:400">· ${peso(p * g * MCFG.pers)}</span>` : '')(precioG(k))}</b></div>`).join('')}
-  ${(c => c.v > 0 ? `<div class="row" style="margin-top:8px"><b>${t('mTotalR')} (${MCFG.pers})</b><b>${c.ok ? '≈' : '≥'} ${peso(c.v * MCFG.pers)}</b></div><div class="muted" style="font-size:13px">${c.ok ? '≈' : '≥'} ${peso(c.v)} ${t('mPorPers')}</div><div class="muted" style="font-size:12px">${t('mCostoNota')}</div>` : '')(costoPP(r))}
+  ${(c => c.v > 0 ? `<div class="row" style="margin-top:8px"><b>${t('mTotalR')} (${MCFG.pers})</b><b>${c.ok ? '≈' : '≥'} ${peso(c.v * MCFG.pers)}</b></div><div class="muted" style="font-size:13px">${c.ok ? '≈' : '≥'} ${peso(c.v)} ${t('mPorPers')}</div><div class="muted" style="font-size:12px">${t('mCostoNota', fechaFrescos())}</div>` : '')(costoPP(r))}
   <h3 style="margin:16px 0 6px">${t('mPasos')}</h3>${RP(r).map((p, i) => `<p style="margin:6px 0"><b>${i + 1}.</b> ${p}</p>`).join('')}
   ${RT(r) ? `<div class="card" style="margin-top:12px"><b>${t('mTip')}</b><p style="margin:4px 0 0">${RT(r)}</p></div>` : ''}
   <h3 style="margin:16px 0 6px">${t('mNut')}</h3><div class="card">${['kcal', 'prot', 'carb', 'grasa', 'fibra', 'ca', 'fe', 'vd', 'b12', 'vc'].map(k => `<div class="row" style="margin:3px 0;font-size:14px"><span>${t('nk')[k]}</span><span><b>${k == 'kcal' ? Math.round(n[k]) : Math.round(n[k] * 10) / 10} ${UNI[k]}</b>${obj[k] ? ` <span class="muted">(${Math.round(n[k] / obj[k] * 100)}%)</span>` : ''}</span></div>`).join('')}</div>
